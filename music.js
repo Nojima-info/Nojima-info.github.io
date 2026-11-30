@@ -171,7 +171,9 @@ if (backToSearchButton) {
            }
        }
        if (searchArea) {
-   searchArea.scrollIntoView({
+   const toggleVisible = searchToggle && window.getComputedStyle(searchToggle).display !== 'none';
+   const toggleTarget = toggleVisible ? searchToggle : searchArea;
+   toggleTarget.scrollIntoView({
        behavior: 'smooth',
        block: 'start'
    });

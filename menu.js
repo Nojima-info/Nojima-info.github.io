@@ -50,32 +50,32 @@ if (!document.querySelector("#site-info")) {
     "</div>";
   document.body.appendChild(infoModal);
 }
-const infoButton = document.querySelector(".header-info-button");
+const siteInfoButton = document.querySelector(".header-info-button");
 const infoModal = document.querySelector("#site-info");
 const infoCloseButton = infoModal ? infoModal.querySelector(".info-modal-close") : null;
-if (infoButton && infoModal && infoCloseButton) {
-  infoButton.addEventListener("click", () => {
+if (siteInfoButton && infoModal && infoCloseButton) {
+  siteInfoButton.addEventListener("click", () => {
     infoModal.hidden = false;
-    infoButton.setAttribute("aria-expanded", "true");
+    siteInfoButton.setAttribute("aria-expanded", "true");
     infoCloseButton.focus();
   });
   infoCloseButton.addEventListener("click", () => {
     infoModal.hidden = true;
-    infoButton.setAttribute("aria-expanded", "false");
-    infoButton.focus();
+    siteInfoButton.setAttribute("aria-expanded", "false");
+    siteInfoButton.focus();
   });
   infoModal.addEventListener("click", (event) => {
     if (event.target === infoModal) {
       infoModal.hidden = true;
-      infoButton.setAttribute("aria-expanded", "false");
-      infoButton.focus();
+      siteInfoButton.setAttribute("aria-expanded", "false");
+      siteInfoButton.focus();
     }
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !infoModal.hidden) {
       infoModal.hidden = true;
-      infoButton.setAttribute("aria-expanded", "false");
-      infoButton.focus();
+      siteInfoButton.setAttribute("aria-expanded", "false");
+      siteInfoButton.focus();
     }
   });
 }
