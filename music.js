@@ -6,16 +6,19 @@
 function filterSongs() {
    const selectedCounts = Array.from(document.querySelectorAll('input[name="memberCount"]:checked')).map(item => item.value);
    const selectedTypes = Array.from(document.querySelectorAll('input[name="songType"]:checked')).map(item => item.value);
+   const selectedSingers = Array.from(document.querySelectorAll('input[name="singerName"]:checked')).map(item => item.value);
    const selectedYears = Array.from(document.querySelectorAll('input[name="year"]:checked')).map(item => item.value);
    const searchText = document.getElementById('songSearch').value.toLowerCase().trim();
    document.querySelectorAll('.song').forEach(song => {
+       const singerText = (song.querySelector('.song-singer')?.textContent || '') + (song.querySelector('.song-detail')?.textContent || '');
+       const singerMatch = selectedSingers.length === 0 || selectedSingers.some(name => singerText.includes(name));
        const countMatch = selectedCounts.length === 0 || selectedCounts.includes(song.dataset.count);
        const typeMatch = selectedTypes.length === 0 || selectedTypes.includes(song.dataset.type);
        const songYear = song.dataset.date.substring(0, 4);
        const yearMatch = selectedYears.length === 0 || selectedYears.includes(songYear);
        const songText = song.textContent.toLowerCase();
        const textMatch = searchText === '' || songText.includes(searchText);
-       song.style.display = countMatch && typeMatch && yearMatch && textMatch ? '' : 'none';
+       song.style.display = singerMatch && countMatch && typeMatch && yearMatch && textMatch ? '' : 'none';
    });
    const allSongs = document.querySelectorAll('.song');
 const visibleSongs = Array.from(allSongs).filter(song => song.style.display !== 'none');
@@ -34,6 +37,9 @@ activeSearchConditions.id = 'activeSearchConditions';
   const conditions = [];
   if (searchText !== '') {
      conditions.push(`検索：${searchText}`);
+  }
+  if (selectedSingers.length > 0) {
+     conditions.push(...selectedSingers);
   }
   if (selectedCounts.length > 0) {
      const countLabels = selectedCounts.map(count => {
@@ -109,7 +115,7 @@ function prepareYouTubePlayer() {
 }
 document.addEventListener('DOMContentLoaded', () => {
    document.querySelectorAll(
-       'input[name="memberCount"], input[name="songType"], input[name="year"]'
+       'input[name="singerName"], input[name="memberCount"], input[name="songType"], input[name="year"]'
    ).forEach(checkbox => {
        checkbox.addEventListener('change', filterSongs);
    });
