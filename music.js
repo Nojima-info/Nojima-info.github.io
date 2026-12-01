@@ -611,10 +611,11 @@ if (popupSeekBar) {
    popupSongTitle.textContent = title;
 const songDate = song.dataset.date || '';
 const songYear = songDate ? songDate.substring(0, 4) + '年' : '';
-const originalArtist = song.querySelector('p:nth-of-type(1)')?.textContent.trim() || '';
-const singer = song.querySelector('p:nth-of-type(2)')?.textContent.trim() || '';
+const originalArtist = song.querySelector('.song-artist')?.textContent.trim() || '';
+const singer = song.querySelector('.song-singer')?.textContent.trim() || '';
 popupSongYear.textContent = songYear;
 popupOriginalArtist.textContent = originalArtist;
+popupOriginalArtist.style.display = originalArtist ? '' : 'none';
 popupSinger.textContent = singer;
 const workText = song.querySelector('.song-work')?.textContent.trim() || '';
 popupWork.textContent = workText;
@@ -839,8 +840,8 @@ function createSongCard(song) {
 <span class="song-tag">${year}年</span>
 <span class="song-tag">${song.type === 'original' ? 'オリジナル' : 'カバー'}</span>
 </div>
-<p>原曲：${song.artist}</p>
-<p>歌唱：${song.singer}</p>
+${song.artist ? `<p class="song-artist">原曲：${song.artist}</p>` : ''}
+<p class="song-singer">歌唱：${song.singer}</p>
 ${song.detail ? `<p class="song-detail">${song.detail}</p>` : ''}
 ${song.work ? `<p class="song-work">作品：${song.work}</p>` : ''}
 <button
