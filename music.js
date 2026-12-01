@@ -448,17 +448,19 @@ function updateSeekBar() {
    const currentTimeDisplay = document.getElementById('popupCurrentTime');
    const durationDisplay = document.getElementById('popupDuration');
    if (!seekBar || !currentTimeDisplay || !durationDisplay) return;
-   // 歌枠など、開始時間と終了時間が指定されている曲
-   if (endTime > startTime) {
-       const songDuration = endTime - startTime;
+   // 開始時間が指定されている曲（終了時間の指定がなければ動画の最後までを区間とする）
+   const videoDuration = youtubePlayer.getDuration() || 0;
+   const segmentEnd = endTime > startTime ? endTime : videoDuration;
+   if ((startTime > 0 || endTime > startTime) && segmentEnd > startTime) {
+       const songDuration = segmentEnd - startTime;
        const songCurrentTime = Math.max(0, currentTime - startTime);
        seekBar.min = 0;
        seekBar.max = songDuration;
        seekBar.value = Math.min(songCurrentTime, songDuration);
        currentTimeDisplay.textContent = formatTime(songCurrentTime);
        durationDisplay.textContent = formatTime(songDuration);
-       // 曲の終了時間に到達したら停止
-       if (currentTime >= endTime) {
+       // 曲の終了時間が指定されていて、そこに到達したら停止
+       if (endTime > startTime && currentTime >= endTime) {
    youtubePlayer.pauseVideo();
    handleSongEnded();
    return;
@@ -593,7 +595,7 @@ if (popupSeekBar) {
       const currentPlayButton = currentSong.querySelector('.play-button');
       const startTime = Number(currentPlayButton?.dataset.start || 0);
       const endTime = Number(currentPlayButton?.dataset.end || 0);
-      if (endTime > startTime) {
+      if (startTime > 0 || endTime > startTime) {
           youtubePlayer.seekTo(
               startTime + Number(event.target.value),
               true
