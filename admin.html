@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>管理ページ｜Nojima-info</title>
+<style>
+  :root{
+    --theme-main:#BED501;
+    --theme-sub:#5f6d00;
+    --ink:#222;
+    --line:#ddd;
+    --bg:#f7f7f2;
+    --card:#fff;
+    --danger:#c0392b;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;}
+  header{background:var(--theme-main);padding:14px 16px;}
+  header h1{margin:0;font-size:19px;}
+  header p{margin:2px 0 0;font-size:12px;}
+  main{max-width:860px;margin:0 auto;padding:14px 12px 60px;}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px;}
+  .panel h2{margin:0 0 8px;font-size:16px;}
+  .note{font-size:12px;color:#555;}
+  .status{font-size:13px;min-height:1.4em;}
+  .status.ok{color:var(--theme-sub);font-weight:bold;}
+  .status.err{color:var(--danger);font-weight:bold;}
+  label{display:block;font-size:13px;font-weight:bold;margin:10px 0 4px;}
+  label .optional{font-weight:normal;color:#777;font-size:11px;}
+  input[type=text],input[type=url],input[type=date],input[type=time],input[type=password],select,textarea{
+    width:100%;padding:9px;border:1px solid #bbb;border-radius:6px;font-size:15px;background:#fff;color:var(--ink);
+  }
+  textarea{resize:vertical;}
+  .row-flex{display:flex;gap:8px;align-items:flex-end;}
+  .row-flex>*{flex:1;}
+  .grid-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media (max-width:560px){.grid-two{grid-template-columns:1fr;}}
+  button{cursor:pointer;border:1px solid #999;background:#fff;border-radius:6px;padding:8px 14px;font-size:14px;color:var(--ink);}
+  button.primary{background:var(--theme-main);border-color:var(--theme-sub);font-weight:bold;}
+  button.danger{color:var(--danger);border-color:var(--danger);}
+  button.small{padding:5px 10px;font-size:13px;}
+  button:disabled{opacity:.5;cursor:default;}
+  .tabs{display:flex;gap:8px;margin-bottom:14px;}
+  .tabs button{flex:1;padding:10px;font-weight:bold;}
+  .tabs button.active{background:var(--theme-main);border-color:var(--theme-sub);}
+  .member-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;}
+  @media (max-width:560px){.member-grid{grid-template-columns:1fr 1fr;}}
+  .member-grid label{font-weight:normal;margin:0;background:#f4f6e6;border:1px solid var(--line);border-radius:6px;padding:7px 8px;font-size:13px;}
+  .check-card{display:flex;gap:8px;align-items:flex-start;background:#f4f6e6;border:1px solid var(--line);border-radius:6px;padding:9px;font-weight:normal;margin:0;}
+  .check-card small{display:block;color:#555;}
+  .item-list{display:flex;flex-direction:column;gap:8px;}
+  .item-row{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff;}
+  .item-row .info{flex:1;min-width:0;}
+  .item-row .info strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .item-row .info small{color:#666;}
+  .badge{display:inline-block;background:var(--theme-main);border-radius:4px;padding:0 6px;font-size:11px;margin-right:4px;}
+  .badge.regular{background:#ffe9a8;}
+  .link-row,.price-row{display:flex;gap:6px;margin-bottom:6px;}
+  .link-row select{flex:0 0 34%;}
+  .hidden{display:none !important;}
+  .form-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;}
+  h3.section-title{margin:18px 0 6px;font-size:14px;border-left:4px solid var(--theme-main);padding-left:8px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Nojima-info 管理ページ</h1>
+  <p>予定と曲を入力して、そのままサイトに反映できます。</p>
+</header>
+<main>
+  <section class="panel" id="token-panel">
+    <h2>接続設定（合言葉）</h2>
+    <p class="note">GitHubの合言葉（トークン）を入力してください。合言葉はこのブラウザの中にだけ保存され、GitHub以外に送信されることはありません。</p>
+    <label for="token-input">合言葉（トークン）</label>
+    <div class="row-flex">
+      <input type="password" id="token-input" autocomplete="off" placeholder="github_pat_...">
+      <button type="button" id="token-save" class="primary" style="flex:0 0 auto;">保存して読み込む</button>
+    </div>
+    <p class="status" id="token-status"></p>
+  </section>
+
+  <div class="tabs" id="main-tabs">
+    <button type="button" id="tab-events" class="active">予定の管理</button>
+    <button type="button" id="tab-songs">曲の管理</button>
+  </div>
+
+  <!-- ===== 予定 ===== -->
+  <div id="events-view">
+    <section class="panel">
+      <div class="row-flex">
+        <h2 style="flex:1;margin:0;">登録済みの予定</h2>
+        <button type="button" id="events-reload" class="small" style="flex:0 0 auto;">再読み込み</button>
+        <button type="button" id="event-new" class="primary small" style="flex:0 0 auto;">＋ 新しい予定</button>
+      </div>
+      <p class="status" id="events-status"></p>
+      <h3 class="section-title">通常の予定 <span id="events-count"></span></h3>
+      <div class="item-list" id="events-list"></div>
+      <h3 class="section-title">レギュラー予定 <span id="regulars-count"></span></h3>
+      <div class="item-list" id="regulars-list"></div>
+    </section>
+
+    <section class="panel hidden" id="event-form-panel">
+      <h2 id="event-form-title">予定を編集</h2>
+      <form id="event-form" novalidate>
+        <label class="check-card">
+          <input type="checkbox" id="ev-regular">
+          <span><strong>レギュラー予定にする</strong><small>チェックすると「初回」「最終回」を入力できます。初回は必須です。</small></span>
+        </label>
+
+        <label for="ev-type">ジャンル <span class="optional">必須</span></label>
+        <select id="ev-type">
+          <option value="">選択してください</option>
+          <option>アニメ</option><option>ドラマ</option><option>映画</option>
+          <option>ナレーション</option><option>ラジオ</option><option>舞台</option>
+          <option>イベント</option><option>配信</option><option>CD</option>
+          <option>DVD</option><option>その他</option>
+        </select>
+
+        <label for="ev-title">イベント名（タイトル） <span class="optional">必須</span></label>
+        <input type="text" id="ev-title" maxlength="200" placeholder="例：○○ラジオ">
+
+        <label>出演者 <span class="optional">必須</span></label>
+        <div class="member-grid" id="ev-members">
+          <label><input type="checkbox" value="野島昭生さん"> 昭生さん</label>
+          <label><input type="checkbox" value="野島裕史さん"> 裕史さん</label>
+          <label><input type="checkbox" value="野島健児さん"> 健児さん</label>
+          <label><input type="checkbox" value="野島透也さん"> 透也さん</label>
+          <label><input type="checkbox" value="野島悠生さん"> 悠生さん</label>
+          <label><input type="checkbox" value="野島瑠玖さん"> 瑠玖さん</label>
+        </div>
+        <label for="ev-others">その他の出演者 <span class="optional">任意・1人1行</span></label>
+        <textarea id="ev-others" rows="3" maxlength="1000" placeholder="野島家以外の出演者さんを1人1行で入力"></textarea>
+
+        <div id="ev-dynamic"></div>
+
+        <div id="ev-regular-period" class="hidden">
+          <div class="grid-two">
+            <div>
+              <label for="ev-first">初回 <span class="optional">必須</span></label>
+              <input type="date" id="ev-first">
+            </div>
+            <div>
+              <label for="ev-last">最終回 <span class="optional">任意</span></label>
+              <input type="date" id="ev-last">
+            </div>
+          </div>
+        </div>
+
+        <div id="ev-price-block" class="hidden">
+          <label>価格（複数可）</label>
+          <div id="ev-prices"></div>
+          <button type="button" id="ev-add-price" class="small">＋ 価格を追加</button>
+        </div>
+
+        <label>公式リンク（複数可）</label>
+        <div id="ev-links"></div>
+        <button type="button" id="ev-add-link" class="small">＋ リンクを追加</button>
+
+        <label for="ev-description">詳細・備考 <span class="optional">任意</span></label>
+        <textarea id="ev-description" rows="4" maxlength="1000"></textarea>
+
+        <div class="form-actions">
+          <button type="submit" class="primary" id="event-save">保存してサイトに反映</button>
+          <button type="button" id="event-cancel">キャンセル</button>
+        </div>
+        <p class="status" id="event-form-status"></p>
+        <p class="note">保存するとGitHubに記録され、数分で公開サイトに反映されます。</p>
+      </form>
+    </section>
+  </div>
+
+  <!-- ===== 曲 ===== -->
+  <div id="songs-view" class="hidden">
+    <section class="panel">
+      <div class="row-flex">
+        <h2 style="flex:1;margin:0;">登録済みの曲</h2>
+        <button type="button" id="songs-reload" class="small" style="flex:0 0 auto;">再読み込み</button>
+        <button type="button" id="song-new" class="primary small" style="flex:0 0 auto;">＋ 新しい曲</button>
+      </div>
+      <p class="status" id="songs-status"></p>
+      <div class="item-list" id="songs-list"></div>
+    </section>
+
+    <section class="panel hidden" id="song-form-panel">
+      <h2 id="song-form-title">曲を編集</h2>
+      <form id="song-form" novalidate>
+        <label for="sg-title">曲名 <span class="optional">必須</span></label>
+        <input type="text" id="sg-title" maxlength="200">
+        <div class="grid-two">
+          <div>
+            <label for="sg-type">種類</label>
+            <select id="sg-type">
+              <option value="original">オリジナル</option>
+              <option value="cover">カバー</option>
+            </select>
+          </div>
+          <div>
+            <label for="sg-date">日付</label>
+            <input type="date" id="sg-date">
+          </div>
+        </div>
+        <label for="sg-artist">原曲アーティスト <span class="optional">任意</span></label>
+        <input type="text" id="sg-artist" maxlength="200">
+        <label for="sg-singer">歌唱者 <span class="optional">任意</span></label>
+        <input type="text" id="sg-singer" maxlength="200">
+        <label for="sg-video">YouTube動画 <span class="optional">URLでも動画IDでも可</span></label>
+        <input type="text" id="sg-video" maxlength="300" placeholder="https://www.youtube.com/watch?v=...">
+        <div class="grid-two">
+          <div>
+            <label for="sg-start">開始時間 <span class="optional">例：57:02 または秒数</span></label>
+            <input type="text" id="sg-start" maxlength="20">
+          </div>
+          <div>
+            <label for="sg-end">終了時間 <span class="optional">任意</span></label>
+            <input type="text" id="sg-end" maxlength="20">
+          </div>
+        </div>
+        <label for="sg-count">曲数メモ（count） <span class="optional">任意</span></label>
+        <input type="text" id="sg-count" maxlength="50">
+        <div class="form-actions">
+          <button type="submit" class="primary">保存してサイトに反映</button>
+          <button type="button" id="song-cancel">キャンセル</button>
+        </div>
+        <p class="status" id="song-form-status"></p>
+        <p class="note">保存するとGitHubに記録され、数分で公開サイトに反映されます。</p>
+      </form>
+    </section>
+  </div>
+</main>
+<script>
+(() => {
+  "use strict";
+  const OWNER = "Nojima-info";
+  const REPO = "Nojima-info.github.io";
+  const TOKEN_KEY = "nojima-admin-token-v1";
+  const MEMBER_ORDER = ["野島昭生さん","野島裕史さん","野島健児さん","野島透也さん","野島悠生さん","野島瑠玖さん"];
+
+  const FIELD_DEFS = {
+    "アニメ":[{key:"date",label:"放送日",type:"date"},{key:"startTime",label:"開始時刻",type:"time"},{key:"endTime",label:"終了時刻",type:"time"},{key:"episodes",label:"話数",type:"text",placeholder:"例：第12話 / 全24話"},{key:"station",label:"放送局",type:"text",placeholder:"例：TOKYO MX"}],
+    "ドラマ":[{key:"date",label:"放送日",type:"date"},{key:"startTime",label:"開始時刻",type:"time"},{key:"endTime",label:"終了時刻",type:"time"},{key:"episodes",label:"話数",type:"text",placeholder:"例：第8話 / 全10話"},{key:"station",label:"放送局",type:"text",placeholder:"例：○○テレビ"}],
+    "映画":[{key:"date",label:"公開日",type:"date"}],
+    "ナレーション":[{key:"date",label:"放送日",type:"date"},{key:"startTime",label:"開始時刻",type:"time"},{key:"endTime",label:"終了時刻",type:"time"},{key:"station",label:"放送局",type:"text",placeholder:"例：NHK"}],
+    "ラジオ":[{key:"date",label:"放送日",type:"date"},{key:"startTime",label:"開始時刻",type:"time"},{key:"endTime",label:"終了時刻",type:"time"},{key:"station",label:"放送局",type:"text",placeholder:"例：○○ラジオ"}],
+    "舞台":[{key:"date",label:"開催日",type:"date"},{key:"openTime",label:"開場時刻",type:"time"},{key:"startTime",label:"開演時刻",type:"time"},{key:"endTime",label:"終演時刻",type:"time"},{key:"venue",label:"場所",type:"text",placeholder:"例：○○劇場"}],
+    "イベント":[{key:"date",label:"開催日",type:"date"},{key:"openTime",label:"開場時刻",type:"time"},{key:"startTime",label:"開始時刻",type:"time"},{key:"endTime",label:"終了時刻",type:"time"},{key:"venue",label:"場所",type:"text",placeholder:"例：○○ホール"}],
+    "配信":[{key:"date",label:"配信日",type:"date"},{key:"startTime",label:"開始時刻",type:"time"},{key:"endTime",label:"終了時刻",type:"time"},{key:"deliveryPlace",label:"配信場所",type:"text",placeholder:"例：YouTube Live"}],
+    "CD":[{key:"date",label:"発売日",type:"date"}],
+    "DVD":[{key:"date",label:"発売日",type:"date"}],
+    "その他":[{key:"date",label:"日付",type:"date"},{key:"startTime",label:"開始時刻",type:"time"},{key:"endTime",label:"終了時刻",type:"time"},{key:"venue",label:"場所",type:"text",placeholder:"例：○○会場"}]
+  };
+  const PRICE_TYPES = ["舞台","イベント","配信","CD","DVD","その他"];
+  const EVENT_KEY_ORDER = ["id","title","type","members","isRegular","date","openTime","startTime","endTime","episodes","station","venue","deliveryPlace","startDate","endDate","prices","links","description"];
+  const SONG_KEY_ORDER = ["title","count","type","date","artist","singer","video","start","end"];
+
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+  function setStatus(el, text, kind=""){
+    el.textContent = text;
+    el.className = "status" + (kind ? " " + kind : "");
+  }
+  function escapeHtml(v){
+    return String(v ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;");
+  }
+  function b64encode(text){
+    const bytes = new TextEncoder().encode(text);
+    let bin = "";
+    const CHUNK = 0x8000;
+    for (let i = 0; i < bytes.length; i += CHUNK){
+      bin += String.fromCharCode(...bytes.subarray(i, i + CHUNK));
+    }
+    return btoa(bin);
+  }
+  function b64decode(b64){
+    const bin = atob(b64.replace(/\s/g, ""));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function getToken(){ return localStorage.getItem(TOKEN_KEY) || ""; }
+
+  async function ghGet(path){
+    const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`, {
+      headers: { "Authorization": `Bearer ${getToken()}`, "Accept": "application/vnd.github+json" }
+    });
+    if (!res.ok) throw new Error(`読み込みに失敗しました（${res.status}）`);
+    const json = await res.json();
+    return { sha: json.sha, text: b64decode(json.content) };
+  }
+  async function ghPut(path, text, sha, message){
+    const res = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`, {
+      method: "PUT",
+      headers: { "Authorization": `Bearer ${getToken()}`, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
+      body: JSON.stringify({ message, content: b64encode(text), sha, branch: "main" })
+    });
+    if (res.status === 409 || res.status === 422){
+      throw new Error("他の変更とぶつかりました。「再読み込み」してから保存し直してください。");
+    }
+    if (!res.ok) throw new Error(`保存に失敗しました（${res.status}）`);
+    const json = await res.json();
+    return json.content.sha;
+  }
+  function parseJs(text, tail){
+    return new Function('"use strict";\n' + text + "\n" + tail)();
+  }
+
+  /* ===== 値の整形（既存ファイルの書き方に合わせる） ===== */
+  function fmtValue(key, value){
+    if (Array.isArray(value)){
+      if (key === "links"){
+        if (!value.length) return "[]";
+        const items = value.map(l => `    { name: ${JSON.stringify(l.name)}, url: ${JSON.stringify(l.url)} }`);
+        return "[\n" + items.join(",\n") + "\n  ]";
+      }
+      return "[" + value.map(v => typeof v === "string" ? JSON.stringify(v) : fmtValue("", v)).join(", ") + "]";
+    }
+    if (typeof value === "string") return JSON.stringify(value);
+    if (typeof value === "number" || typeof value === "boolean") return String(value);
+    return JSON.stringify(value);
+  }
+  function serializeEntry(obj, keyOrder){
+    const keys = [];
+    keyOrder.forEach(k => { if (k in obj && obj[k] !== undefined) keys.push(k); });
+    Object.keys(obj).forEach(k => { if (!keys.includes(k) && obj[k] !== undefined) keys.push(k); });
+    const lines = keys.map(k => `  ${k}: ${fmtValue(k, obj[k])},`);
+    return "  {\n" + lines.join("\n") + "\n  }";
+  }
+  function serializeEvents(events, regulars){
+    const header = "// Nojima-info 予定データ（Calendarページ用）\n// 予定・レギュラー予定のデータはこのファイルで管理します。\n\n";
+    const ev = events.map(e => serializeEntry(e, EVENT_KEY_ORDER)).join(",\n");
+    const rg = regulars.map(e => serializeEntry(e, EVENT_KEY_ORDER)).join(",\n");
+    return header +
+      "const events = [\n" + (ev ? ev + "\n" : "") + "];\n\n" +
+      "const regularSchedules = [\n" + (rg ? rg + "\n" : "") + "];\n";
+  }
+  function serializeSongs(songs){
+    if (!songs.length) return "const songData = [];\n";
+    const lines = songs.map(s => "  " + serializeEntry(s, SONG_KEY_ORDER).trim().replace(/\n/g, " "));
+    return "const songData = [\n" + lines.join(",\n") + "\n];\n";
+  }
+  function makeId(){
+    const now = new Date();
+    const stamp = now.getFullYear().toString() +
+      String(now.getMonth()+1).padStart(2,"0") + String(now.getDate()).padStart(2,"0") +
+      String(now.getHours()).padStart(2,"0") + String(now.getMinutes()).padStart(2,"0") +
+      String(now.getSeconds()).padStart(2,"0");
+    return `event_${stamp}_${Math.random().toString(36).slice(2,7)}`;
+  }
+
+  /* ===== 予定の状態と読み込み ===== */
+  const evState = { sha: "", events: [], regulars: [], editing: null }; // editing: {list:"events"|"regulars", index:number} | null（新規）
+  const sgState = { sha: "", songs: [], editing: null };
+
+  async function loadEvents(){
+    const st = $("#events-status");
+    setStatus(st, "読み込み中…");
+    try {
+      const { sha, text } = await ghGet("events.js");
+      const data = parseJs(text, "return { events, regularSchedules };");
+      evState.sha = sha;
+      evState.events = data.events || [];
+      evState.regulars = data.regularSchedules || [];
+      renderEventLists();
+      setStatus(st, `読み込みました（通常 ${evState.events.length}件／レギュラー ${evState.regulars.length}件）`, "ok");
+    } catch (e) {
+      setStatus(st, e.message + " 合言葉が正しいか確認してください。", "err");
+    }
+  }
+  async function saveEventsFile(message){
+    const text = serializeEvents(evState.events, evState.regulars);
+    evState.sha = await ghPut("events.js", text, evState.sha, message);
+  }
+
+  function eventRow(item, listName, index){
+    const row = document.createElement("div");
+    row.className = "item-row";
+    const dateText = listName === "regulars" ? (item.startDate || "初回未設定") : (item.date || "日付なし");
+    const info = document.createElement("div");
+    info.className = "info";
+    info.innerHTML = `<strong>${escapeHtml(item.title || "(タイトルなし)")}</strong><small><span class="badge">${escapeHtml(item.type || "")}</span>${escapeHtml(dateText)}</small>`;
+    const editBtn = document.createElement("button");
+    editBtn.type = "button"; editBtn.className = "small"; editBtn.textContent = "編集";
+    editBtn.addEventListener("click", () => openEventForm(listName, index));
+    const delBtn = document.createElement("button");
+    delBtn.type = "button"; delBtn.className = "small danger"; delBtn.textContent = "削除";
+    delBtn.addEventListener("click", async () => {
+      if (!confirm(`「${item.title}」を削除しますか？`)) return;
+      const arr = listName === "regulars" ? evState.regulars : evState.events;
+      arr.splice(index, 1);
+      try {
+        await saveEventsFile("管理ページから予定を削除");
+        renderEventLists();
+        setStatus($("#events-status"), "削除して保存しました。数分でサイトに反映されます。", "ok");
+      } catch (e) {
+        setStatus($("#events-status"), e.message, "err");
+        loadEvents();
+      }
+    });
+    row.append(info, editBtn, delBtn);
+    return row;
+  }
+  function renderEventLists(){
+    const el = $("#events-list"); el.replaceChildren();
+    const sorted = evState.events.map((item, i) => ({ item, i }))
+      .sort((a, b) => String(b.item.date || "").localeCompare(String(a.item.date || "")));
+    sorted.forEach(({ item, i }) => el.appendChild(eventRow(item, "events", i)));
+    $("#events-count").textContent = `（${evState.events.length}件）`;
+    const rl = $("#regulars-list"); rl.replaceChildren();
+    evState.regulars.forEach((item, i) => rl.appendChild(eventRow(item, "regulars", i)));
+    $("#regulars-count").textContent = `（${evState.regulars.length}件）`;
+  }
+
+  /* ===== 予定フォーム ===== */
+  function renderDynamicFields(type, values = {}){
+    const wrap = $("#ev-dynamic");
+    wrap.replaceChildren();
+    (FIELD_DEFS[type] || []).forEach(def => {
+      const label = document.createElement("label");
+      label.textContent = def.label;
+      const input = document.createElement("input");
+      input.type = def.type;
+      input.className = "ev-dyn";
+      input.dataset.key = def.key;
+      input.maxLength = 200;
+      if (def.placeholder) input.placeholder = def.placeholder;
+      input.value = values[def.key] || "";
+      label.appendChild(input);
+      wrap.appendChild(label);
+    });
+    $("#ev-price-block").classList.toggle("hidden", !PRICE_TYPES.includes(type));
+    $("#ev-regular-period").classList.toggle("hidden", !$("#ev-regular").checked);
+  }
+  function addPriceRow(value = ""){
+    const row = document.createElement("div");
+    row.className = "price-row";
+    const input = document.createElement("input");
+    input.type = "text"; input.maxLength = 200; input.value = value;
+    input.placeholder = "例：S席 15,000円";
+    const del = document.createElement("button");
+    del.type = "button"; del.className = "small danger"; del.textContent = "削除";
+    del.addEventListener("click", () => row.remove());
+    row.append(input, del);
+    $("#ev-prices").appendChild(row);
+  }
+  function addLinkRow(link = { name: "", url: "" }){
+    const row = document.createElement("div");
+    row.className = "link-row";
+    const select = document.createElement("select");
+    ["", "公式サイト", "HP", "X", "Instagram", "Threads", "Facebook", "YouTube", "TikTok", "配信ページ", "その他"]
+      .forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name; opt.textContent = name || "リンク名";
+        select.appendChild(opt);
+      });
+    select.value = link.name || "";
+    const input = document.createElement("input");
+    input.type = "url"; input.placeholder = "https://..."; input.value = link.url || "";
+    const del = document.createElement("button");
+    del.type = "button"; del.className = "small danger"; del.textContent = "削除";
+    del.addEventListener("click", () => row.remove());
+    row.append(select, input, del);
+    $("#ev-links").appendChild(row);
+  }
+
+  function openEventForm(listName, index){
+    const isEdit = typeof index === "number";
+    const item = isEdit ? (listName === "regulars" ? evState.regulars[index] : evState.events[index]) : {};
+    evState.editing = isEdit ? { list: listName, index } : null;
+    $("#event-form-title").textContent = isEdit ? "予定を編集" : "新しい予定を追加";
+    $("#ev-regular").checked = isEdit ? listName === "regulars" : false;
+    $("#ev-type").value = item.type || "";
+    $("#ev-title").value = item.title || "";
+    const members = Array.isArray(item.members) ? item.members : [];
+    $$("#ev-members input").forEach(cb => { cb.checked = members.includes(cb.value); });
+    $("#ev-others").value = members.filter(m => !MEMBER_ORDER.includes(m)).join("\n");
+    renderDynamicFields(item.type || "", item);
+    $("#ev-first").value = item.startDate || "";
+    $("#ev-last").value = item.endDate || "";
+    $("#ev-prices").replaceChildren();
+    (item.prices || []).forEach(p => addPriceRow(p));
+    $("#ev-links").replaceChildren();
+    (item.links || []).forEach(l => addLinkRow(l));
+    if (!item.links || !item.links.length) addLinkRow();
+    $("#ev-description").value = item.description || "";
+    setStatus($("#event-form-status"), "");
+    $("#event-form-panel").classList.remove("hidden");
+    $("#event-form-panel").scrollIntoView({ behavior: "smooth" });
+  }
+  function closeEventForm(){ $("#event-form-panel").classList.add("hidden"); evState.editing = null; }
+
+  function collectEvent(){
+    const type = $("#ev-type").value;
+    const isRegular = $("#ev-regular").checked;
+    const members = [
+      ...$$("#ev-members input:checked").map(cb => cb.value),
+      ...$("#ev-others").value.split(/\r?\n/).map(s => s.trim()).filter(Boolean)
+    ];
+    const dyn = {};
+    $$(".ev-dyn").forEach(input => { if (input.value.trim()) dyn[input.dataset.key] = input.value.trim(); });
+    const prices = $$("#ev-prices input").map(i => i.value.trim()).filter(Boolean);
+    const links = $$("#ev-links .link-row").map(row => ({
+      name: row.querySelector("select").value.trim(),
+      url: row.querySelector("input").value.trim()
+    })).filter(l => l.name && l.url);
+    return { type, isRegular, members, dyn, prices, links,
+      title: $("#ev-title").value.trim(),
+      first: $("#ev-first").value, last: $("#ev-last").value,
+      description: $("#ev-description").value.trim() };
+  }
+
+  $("#event-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const st = $("#event-form-status");
+    const c = collectEvent();
+    if (!c.type){ alert("ジャンルを選択してください。"); return; }
+    if (!c.title){ alert("イベント名（タイトル）を入力してください。"); return; }
+    if (!c.members.length){ alert("出演者を1名以上登録してください。"); return; }
+    if (c.isRegular && !c.first){ alert("レギュラー予定では「初回」を入力してください。"); return; }
+    if (c.isRegular && c.first && c.last && c.last < c.first){ alert("「最終回」は「初回」より後の日付にしてください。"); return; }
+    if (!c.isRegular && !c.dyn.date){ alert("日付を入力してください。"); return; }
+
+    const editing = evState.editing;
+    const original = editing ? (editing.list === "regulars" ? evState.regulars[editing.index] : evState.events[editing.index]) : {};
+    const obj = { ...original };
+    obj.id = original.id || makeId();
+    obj.title = c.title;
+    obj.type = c.type;
+    obj.members = c.members;
+    obj.isRegular = c.isRegular;
+    // ジャンル別フィールドはフォームの内容で置き換える（全ジャンル分を掃除してから設定）
+    const allDynKeys = new Set();
+    Object.values(FIELD_DEFS).forEach(defs => defs.forEach(d => allDynKeys.add(d.key)));
+    allDynKeys.forEach(k => { delete obj[k]; });
+    Object.assign(obj, c.dyn);
+    if (c.isRegular){
+      if (c.first) obj.startDate = c.first; else delete obj.startDate;
+      if (c.last) obj.endDate = c.last; else delete obj.endDate;
+    } else {
+      delete obj.startDate; delete obj.endDate;
+    }
+    if (c.prices.length) obj.prices = c.prices; else delete obj.prices;
+    if (c.links.length) obj.links = c.links; else delete obj.links;
+    if (c.description) obj.description = c.description; else delete obj.description;
+
+    // 元の配列から取り除き、種別に合った配列へ入れる
+    if (editing){
+      (editing.list === "regulars" ? evState.regulars : evState.events).splice(editing.index, 1);
+    }
+    (c.isRegular ? evState.regulars : evState.events).push(obj);
+
+    const btn = $("#event-save");
+    btn.disabled = true;
+    setStatus(st, "保存中…");
+    try {
+      await saveEventsFile(editing ? "管理ページから予定を更新" : "管理ページから予定を追加");
+      renderEventLists();
+      closeEventForm();
+      setStatus($("#events-status"), "保存しました。数分で公開サイトに反映されます。", "ok");
+    } catch (err) {
+      setStatus(st, err.message, "err");
+      loadEvents();
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  /* ===== 曲の管理 ===== */
+  async function loadSongs(){
+    const st = $("#songs-status");
+    setStatus(st, "読み込み中…");
+    try {
+      const { sha, text } = await ghGet("songs.js");
+      const data = parseJs(text, "return songData;");
+      sgState.sha = sha;
+      sgState.songs = Array.isArray(data) ? data : [];
+      renderSongList();
+      setStatus(st, `読み込みました（${sgState.songs.length}曲）`, "ok");
+    } catch (e) {
+      setStatus(st, e.message + " 合言葉が正しいか確認してください。", "err");
+    }
+  }
+  async function saveSongsFile(message){
+    sgState.sha = await ghPut("songs.js", serializeSongs(sgState.songs), sgState.sha, message);
+  }
+  function renderSongList(){
+    const el = $("#songs-list");
+    el.replaceChildren();
+    const sorted = sgState.songs.map((item, i) => ({ item, i }))
+      .sort((a, b) => String(b.item.date || "").localeCompare(String(a.item.date || "")));
+    sorted.forEach(({ item, i }) => {
+      const row = document.createElement("div");
+      row.className = "item-row";
+      const info = document.createElement("div");
+      info.className = "info";
+      info.innerHTML = `<strong>${escapeHtml(item.title || "(曲名なし)")}</strong><small><span class="badge">${item.type === "cover" ? "カバー" : "オリジナル"}</span>${escapeHtml(item.date || "")} ${escapeHtml(item.singer || "")}</small>`;
+      const editBtn = document.createElement("button");
+      editBtn.type = "button"; editBtn.className = "small"; editBtn.textContent = "編集";
+      editBtn.addEventListener("click", () => openSongForm(i));
+      const delBtn = document.createElement("button");
+      delBtn.type = "button"; delBtn.className = "small danger"; delBtn.textContent = "削除";
+      delBtn.addEventListener("click", async () => {
+        if (!confirm(`「${item.title}」を削除しますか？`)) return;
+        sgState.songs.splice(i, 1);
+        try {
+          await saveSongsFile("管理ページから曲を削除");
+          renderSongList();
+          setStatus($("#songs-status"), "削除して保存しました。数分でサイトに反映されます。", "ok");
+        } catch (e) {
+          setStatus($("#songs-status"), e.message, "err");
+          loadSongs();
+        }
+      });
+      row.append(info, editBtn, delBtn);
+      el.appendChild(row);
+    });
+    if (!sgState.songs.length){
+      el.innerHTML = '<p class="note">まだ曲が登録されていません。</p>';
+    }
+  }
+  function toSeconds(v){
+    if (v === "" || v == null) return undefined;
+    const s = String(v).trim();
+    if (/^\d+$/.test(s)) return Number(s);
+    const m = s.match(/^(?:(\d+):)?([0-5]?\d):([0-5]\d)$/);
+    if (m) return Number(m[1] || 0) * 3600 + Number(m[2]) * 60 + Number(m[3]);
+    const m2 = s.match(/^(\d+):([0-5]\d)$/);
+    if (m2) return Number(m2[1]) * 60 + Number(m2[2]);
+    return undefined;
+  }
+  function toTimeText(v){
+    if (v === "" || v == null) return "";
+    if (typeof v === "string" && v.includes(":")) return v;
+    const n = Number(v);
+    if (Number.isNaN(n)) return String(v);
+    const mm = Math.floor(n / 60), ss = n % 60;
+    return `${mm}:${String(ss).padStart(2, "0")}`;
+  }
+  function extractVideoId(v){
+    const s = String(v || "").trim();
+    if (!s) return "";
+    const m = s.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/live\/)([\w-]{6,})/);
+    return m ? m[1] : s;
+  }
+  function openSongForm(index){
+    const isEdit = typeof index === "number";
+    const item = isEdit ? sgState.songs[index] : {};
+    sgState.editing = isEdit ? index : null;
+    $("#song-form-title").textContent = isEdit ? "曲を編集" : "新しい曲を追加";
+    $("#sg-title").value = item.title || "";
+    $("#sg-type").value = item.type || "original";
+    $("#sg-date").value = item.date || "";
+    $("#sg-artist").value = item.artist || "";
+    $("#sg-singer").value = item.singer || "";
+    $("#sg-video").value = item.video || "";
+    $("#sg-start").value = toTimeText(item.start);
+    $("#sg-end").value = toTimeText(item.end);
+    $("#sg-count").value = item.count || "";
+    setStatus($("#song-form-status"), "");
+    $("#song-form-panel").classList.remove("hidden");
+    $("#song-form-panel").scrollIntoView({ behavior: "smooth" });
+  }
+  function closeSongForm(){ $("#song-form-panel").classList.add("hidden"); sgState.editing = null; }
+
+  $("#song-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const st = $("#song-form-status");
+    const title = $("#sg-title").value.trim();
+    if (!title){ alert("曲名を入力してください。"); return; }
+    const editing = sgState.editing;
+    const original = editing != null ? sgState.songs[editing] : {};
+    const obj = { ...original };
+    obj.title = title;
+    obj.type = $("#sg-type").value;
+    const date = $("#sg-date").value; if (date) obj.date = date; else delete obj.date;
+    const artist = $("#sg-artist").value.trim(); if (artist) obj.artist = artist; else delete obj.artist;
+    const singer = $("#sg-singer").value.trim(); if (singer) obj.singer = singer; else delete obj.singer;
+    const video = extractVideoId($("#sg-video").value); if (video) obj.video = video; else delete obj.video;
+    const start = toSeconds($("#sg-start").value); if (start !== undefined) obj.start = start; else delete obj.start;
+    const end = toSeconds($("#sg-end").value); if (end !== undefined) obj.end = end; else delete obj.end;
+    const count = $("#sg-count").value.trim(); if (count) obj.count = count; else delete obj.count;
+    if (editing != null) sgState.songs.splice(editing, 1);
+    sgState.songs.push(obj);
+    setStatus(st, "保存中…");
+    try {
+      await saveSongsFile(editing != null ? "管理ページから曲を更新" : "管理ページから曲を追加");
+      renderSongList();
+      closeSongForm();
+      setStatus($("#songs-status"), "保存しました。数分で公開サイトに反映されます。", "ok");
+    } catch (err) {
+      setStatus(st, err.message, "err");
+      loadSongs();
+    }
+  });
+
+  /* ===== 画面の配線 ===== */
+  $("#ev-type").addEventListener("change", () => {
+    const values = {};
+    $$(".ev-dyn").forEach(i => { values[i.dataset.key] = i.value; });
+    renderDynamicFields($("#ev-type").value, values);
+  });
+  $("#ev-regular").addEventListener("change", () => {
+    $("#ev-regular-period").classList.toggle("hidden", !$("#ev-regular").checked);
+  });
+  $("#ev-add-price").addEventListener("click", () => addPriceRow());
+  $("#ev-add-link").addEventListener("click", () => addLinkRow());
+  $("#event-new").addEventListener("click", () => openEventForm());
+  $("#event-cancel").addEventListener("click", closeEventForm);
+  $("#events-reload").addEventListener("click", loadEvents);
+  $("#song-new").addEventListener("click", () => openSongForm());
+  $("#song-cancel").addEventListener("click", closeSongForm);
+  $("#songs-reload").addEventListener("click", loadSongs);
+
+  $("#tab-events").addEventListener("click", () => switchTab("events"));
+  $("#tab-songs").addEventListener("click", () => switchTab("songs"));
+  function switchTab(which){
+    $("#tab-events").classList.toggle("active", which === "events");
+    $("#tab-songs").classList.toggle("active", which === "songs");
+    $("#events-view").classList.toggle("hidden", which !== "events");
+    $("#songs-view").classList.toggle("hidden", which !== "songs");
+    if (which === "songs" && getToken() && !sgState.sha) loadSongs();
+  }
+
+  $("#token-save").addEventListener("click", () => {
+    const token = $("#token-input").value.trim();
+    if (!token){ setStatus($("#token-status"), "合言葉を入力してください。", "err"); return; }
+    localStorage.setItem(TOKEN_KEY, token);
+    $("#token-input").value = "";
+    setStatus($("#token-status"), "合言葉を保存しました。データを読み込みます。", "ok");
+    loadEvents();
+  });
+
+  if (getToken()){
+    setStatus($("#token-status"), "合言葉は保存済みです。データを読み込みます。", "ok");
+    loadEvents();
+  }
+})();
+</script>
+</body>
+</html>
