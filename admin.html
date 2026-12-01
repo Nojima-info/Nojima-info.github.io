@@ -209,6 +209,8 @@
         <input type="text" id="sg-artist" maxlength="200">
         <label for="sg-singer">歌唱者 <span class="optional">任意</span></label>
         <input type="text" id="sg-singer" maxlength="200">
+        <label for="sg-detail">補足（メンバー内訳など） <span class="optional">任意</span></label>
+        <input type="text" id="sg-detail" maxlength="300" placeholder="例：逆先夏目（CV. 野島健児）／青葉つむぎ（CV. 石川界人）／春川宙（CV. 山本和臣）">
         <label for="sg-video">YouTube動画 <span class="optional">URLでも動画IDでも可</span></label>
         <input type="text" id="sg-video" maxlength="300" placeholder="https://www.youtube.com/watch?v=...">
         <div class="grid-two">
@@ -263,7 +265,7 @@
   };
   const PRICE_TYPES = ["舞台","イベント","配信","CD","DVD","その他"];
   const EVENT_KEY_ORDER = ["id","title","type","members","isRegular","date","openTime","startTime","endTime","episodes","station","venue","deliveryPlace","startDate","endDate","prices","links","description"];
-  const SONG_KEY_ORDER = ["title","count","type","date","artist","singer","video","start","end"];
+  const SONG_KEY_ORDER = ["title","count","type","date","artist","singer","detail","video","start","end"];
 
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
@@ -612,14 +614,14 @@
     el.replaceChildren();
     const q = sgState.query;
     const sorted = sgState.songs.map((item, i) => ({ item, i }))
-      .filter(({ item }) => !q || [item.title, item.artist, item.singer, item.date].filter(v => v).join(" ").toLowerCase().includes(q))
+      .filter(({ item }) => !q || [item.title, item.artist, item.singer, item.detail, item.date].filter(v => v).join(" ").toLowerCase().includes(q))
       .sort((a, b) => String(b.item.date || "").localeCompare(String(a.item.date || "")));
     sorted.forEach(({ item, i }) => {
       const row = document.createElement("div");
       row.className = "item-row";
       const info = document.createElement("div");
       info.className = "info";
-      info.innerHTML = `<strong>${escapeHtml(item.title || "(曲名なし)")}</strong><small><span class="badge">${item.type === "cover" ? "カバー" : "オリジナル"}</span>${escapeHtml(item.date || "")} ${escapeHtml(item.singer || "")}</small>`;
+      info.innerHTML = `<strong>${escapeHtml(item.title || "(曲名なし)")}</strong><small><span class="badge">${item.type === "cover" ? "カバー" : "オリジナル"}</span>${escapeHtml(item.date || "")} ${escapeHtml(item.singer || "")}${item.detail ? " ｜ " + escapeHtml(item.detail) : ""}</small>`;
       const editBtn = document.createElement("button");
       editBtn.type = "button"; editBtn.className = "small"; editBtn.textContent = "編集";
       editBtn.addEventListener("click", () => openSongForm(i));
@@ -680,6 +682,7 @@
     $("#sg-date").value = item.date || "";
     $("#sg-artist").value = item.artist || "";
     $("#sg-singer").value = item.singer || "";
+    $("#sg-detail").value = item.detail || "";
     $("#sg-video").value = item.video || "";
     $("#sg-start").value = toTimeText(item.start);
     $("#sg-end").value = toTimeText(item.end);
@@ -703,6 +706,7 @@
     const date = $("#sg-date").value; if (date) obj.date = date; else delete obj.date;
     const artist = $("#sg-artist").value.trim(); if (artist) obj.artist = artist; else delete obj.artist;
     const singer = $("#sg-singer").value.trim(); if (singer) obj.singer = singer; else delete obj.singer;
+    const detail = $("#sg-detail").value.trim(); if (detail) obj.detail = detail; else delete obj.detail;
     const video = extractVideoId($("#sg-video").value); if (video) obj.video = video; else delete obj.video;
     const start = toSeconds($("#sg-start").value); if (start !== undefined) obj.start = start; else delete obj.start;
     const end = toSeconds($("#sg-end").value); if (end !== undefined) obj.end = end; else delete obj.end;

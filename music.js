@@ -835,6 +835,7 @@ function createSongCard(song) {
 </div>
 <p>原曲：${song.artist}</p>
 <p>歌唱：${song.singer}</p>
+${song.detail ? `<p class="song-detail">${song.detail}</p>` : ''}
 <button
    type="button"
    class="play-button"

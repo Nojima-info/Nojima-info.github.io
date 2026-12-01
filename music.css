@@ -319,6 +319,12 @@ section > h2:nth-of-type(2) {
  line-height: 1.6;
 }
 
+.song-card p.song-detail {
+ font-size: 13px;
+ opacity: 0.75;
+ margin-top: -4px;
+}
+
 /* =========================
   曲カードのタグ
   ========================= */
