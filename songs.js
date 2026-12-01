@@ -1,3 +1,4 @@
 const songData = [
-  {   title: "蟻塚",   count: "1",   type: "cover",   date: "2023-07-30",   work: "マガツノート",   artist: "deadman",   singer: "幸村(CV. 野島健児)",   video: "11d3E2Yd2KA",   }
+  {   title: "蟻塚",   count: "1",   type: "cover",   date: "2023-07-30",   work: "マガツノート",   artist: "deadman",   singer: "幸村(CV. 野島健児)",   video: "11d3E2Yd2KA",   },
+  {   title: "フュージョン",   count: "5",   type: "original",   date: "2025-02-13",   work: "あんさんぶるスターズ！！",   singer: "DI:Verse",   detail: "逆先夏目(CV. 野島健児)、青柳冬弥(CV. 伊東健人)、神代類(CV. 土岐隼一)、漣ジュン(CV. 内田雄馬)、東雲彰人(CV. 今井文也)、瀬名泉(CV. 伊藤マサミ)、天馬司(CV. 廣瀬大介)、守沢千秋(CV. 帆世雄一)",   video: "XVEkMhzHLTQ",   }
 ];
