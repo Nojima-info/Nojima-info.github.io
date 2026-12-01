@@ -829,6 +829,7 @@ function createSongCard(song) {
    songElement.innerHTML = `
 <div class="song-card">
 <h3>${song.title}</h3>
+${song.work ? `<div class="song-work">作品：${song.work}</div>` : ''}
 <div class="song-tags">
 <span class="song-tag">${year}年</span>
 <span class="song-tag">${song.type === 'original' ? 'オリジナル' : 'カバー'}</span>
