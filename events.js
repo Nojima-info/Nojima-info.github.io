@@ -10,7 +10,7 @@ const events = [
   isRegular: false,
   date: "2026-11-27",
   endTime: "14:00",
-},
+  },
   {
   id: "event_20261126202729_m319j",
   title: "「Dr.STONE」音声ガイダンス搭載ワイヤレスイヤホン＆充電器 受注販売開始日",
@@ -21,7 +21,7 @@ const events = [
   startTime: "15:00",
   prices: ["イヤホン・22000円", "充電器・8800円"],
   description: "予約終了日時は2027年1月22日15時。",
-},
+  },
   {
   id: "event_20261125192947_lbf0q",
   title: "「君には届かない。」11巻発売日",
@@ -33,7 +33,7 @@ const events = [
   links: [
     { name: "X", url: "https://x.com/kimi_nai?s=11" }
   ],
-},
+  },
   {
   id: "event_20261125192617_kmbyd",
   title: "サンカクヘッドちゃんねる生放送",
@@ -46,7 +46,7 @@ const events = [
   links: [
     { name: "公式サイト", url: "https://nicochannel.jp/sankakuhead/articles/news/arhMTTcfcYX2PqgWKCtif8c9" }
   ],
-},
+  },
   {
   id: "event_20261125191700_ev2vz",
   title: "「レスレリアーナのアトリエ」サービス終了",
@@ -55,7 +55,7 @@ const events = [
   isRegular: false,
   date: "2026-11-25",
   endTime: "16:00",
-},
+  },
   {
   id: "event_20261107102241_fk3of",
   title: "人気声優 野島健児と置鮎龍太郎のプレミアムなトークショー",
@@ -68,7 +68,7 @@ const events = [
   links: [
     { name: "公式サイト", url: "https://toki.aeonmall.jp/event/c37813e8-007d-4fe7-b807-314b6de2d9dc" }
   ],
-},
+  },
   {
   id: "event_20261107094655_8eot4",
   title: "オジCOCO with まさし2026",
@@ -84,7 +84,7 @@ const events = [
   links: [
     { name: "公式サイト", url: "https://ojicoco.peatix.com/" }
   ],
-},
+  },
   {
   id: "event_20261107094347_zto4l",
   title: "下町やぶさかラジオ",
@@ -97,7 +97,7 @@ const events = [
     { name: "配信ページ", url: "https://kbcradio.podcast.sonicbowl.cloud/podcast/89eb72f2-2d11-4e7f-ae4f-33c66a59b08a/" }
   ],
   description: "公開時刻は前後する可能性があります。",
-},
+  },
   {
   id: "event_20261107094041_0xh59",
   title: "青二OFAファンミーティング漢祭り～いつも、ありがとう～",
@@ -112,7 +112,7 @@ const events = [
   links: [
     { name: "X", url: "https://x.com/aoni_official?s=11" }
   ],
-},
+  },
   {
   id: "event_20261031093421_y2p6m",
   title: "「✕✕してはいけない」シリーズ第7弾「恋に真っ直ぐな教え子は先生にトクベツ『好き』だと伝えたい」発売日",
@@ -125,7 +125,7 @@ const events = [
     { name: "公式サイト", url: "https://helloplanet-org.com/detail/page07.html" }
   ],
   description: "柳英二(CV. 野島健児)\n文学部准教授の38歳。\n身長176cmで着痩せするタイプ。\n落ち着いた雰囲気と醸し出す大人の色気で女子生徒からの人気も高い。",
-},
+  },
   {
   id: "event_20261031092433_rhof3",
   title: "「Ensamble Stars!! Cast Live Starry Symphony - Superbloom-」Blu-ray発売日",
@@ -138,7 +138,7 @@ const events = [
     { name: "公式サイト", url: "https://stars-starrysymphony.com/#bd" },
     { name: "X", url: "https://x.com/stars_castlive?s=11" }
   ],
-},
+  },
   {
   id: "event_20261026090608_2q5a3",
   title: "「ディズニー スパークリンク・スターズ」リリース",
@@ -151,7 +151,7 @@ const events = [
     { name: "X", url: "https://x.com/spalik_jp?s=11" },
     { name: "YouTube", url: "https://youtube.com/@spalik_jp?si=e9wEIW0kB6O7iRA8" }
   ],
-},
+  },
   {
   id: "event_20261023214045_yrbi2",
   title: "「(秘)衝撃ファイル～動物ハプニング＆時速190キロ！壮絶カーチェイス＆8歳少女殺害」放送日",
@@ -163,7 +163,7 @@ const events = [
   links: [
     { name: "公式サイト", url: "https://www.tv-tokyo.co.jp/shogekifile/" }
   ],
-},
+  },
   {
   id: "event_20261023212147_a3dip",
   title: "魔法の姉妹ルルットリリィ",
@@ -179,7 +179,7 @@ const events = [
     { name: "X", url: "https://x.com/luluttolilly?s=11" }
   ],
   description: "ウメゾウ(CV. 野島裕史)\n魔法の国・フェリックススターの住人。\n変身装置を使って人間の世界へ買い物に訪れる。",
-},
+  },
   {
   id: "event_20261023211650_g2pju",
   title: "「映画 ノーマン・ザ・スノーマン ～こどもたちのひとつ星～」公開日",
@@ -191,7 +191,7 @@ const events = [
     { name: "公式サイト", url: "https://tecarat.jp/norman/children/" },
     { name: "X", url: "https://x.com/norman846?s=11" }
   ],
-},
+  },
   {
   id: "event_20261023211125_wasn2",
   title: "映画「バッド・ルーテナント：トウキョウ」公開日",
@@ -203,7 +203,7 @@ const events = [
     { name: "公式サイト", url: "https://blt-movie.jp/" },
     { name: "X", url: "https://x.com/blt_movie_jp?s=11" }
   ],
-},
+  },
   {
   id: "event_20261023210934_6eon8",
   title: "CHILL CHILL BOX 15th BLUE BOX 朗読劇「逢魔時コンフュージョン～妖狐繚乱～」",
@@ -219,7 +219,7 @@ const events = [
     { name: "X", url: "https://x.com/chill2box?s=11" }
   ],
   description: "天野静馬(CV. 野島健児)\n二十歳。亡き母の後を継ぎ、陰守神社の神主として氏神の鬼・羅叉と結ばれる。理知的でおおらかな青年だが芯の強いところもある。現在は地方公務員として「まちづくり課」の職員として町立図書館＆郷土資料館の管理や、町内で催されるイベントの企画・運営などに携わる。",
-},
+  },
   {
   id: "event_20261017211922_rsysc",
   title: "弟配信「ハロウィンは、ピザ食べよ」",
@@ -235,7 +235,7 @@ const events = [
     { name: "公式サイト", url: "https://nojiharo.peatix.com/" },
     { name: "X", url: "https://x.com/nojimakyodai?s=11" }
   ],
-},
+  },
   {
   id: "event_20261017211616_pqovf",
   title: "朗読劇「FGO THE DRAMALOGUE -Cosmos in the Lostbelt-」",
@@ -252,7 +252,7 @@ const events = [
     { name: "公式サイト", url: "https://dramalogue.fate-go.jp/" },
     { name: "X", url: "https://x.com/fgoproject?s=11" }
   ],
-},
+  },
   {
   id: "event_20261012092844_9dwcs",
   title: "「劇場版 薬屋のひとりごと 亡妃の秘宝」公開日",
@@ -264,7 +264,7 @@ const events = [
     { name: "公式サイト", url: "https://kusuriyanohitorigoto.jp/movie/" }
   ],
   description: "未泉(CV. 野島裕史)\n未の一族の長兄。",
-},
+  },
   {
   id: "event_20261011105450_osdua",
   title: "キャラクターデュアスロン",
@@ -278,7 +278,7 @@ const events = [
     { name: "公式サイト", url: "https://chiba-tra.jp/" },
     { name: "X", url: "https://x.com/charathlonchiba?s=11" }
   ],
-},
+  },
   {
   id: "event_20261011092132_sm2wu",
   title: "JFN系ラジオ番組「サイクリスト・ステーション ツアー・オブ・ジャパン」公開収録ステージ",
@@ -291,7 +291,7 @@ const events = [
   links: [
     { name: "公式サイト", url: "https://hamadori-coast.com/about-hamafes2026/" }
   ],
-},
+  },
   {
   id: "event_20261011090541_it501",
   title: "野島健児と阪口大助のプレミアムな応援トークショー",
@@ -304,7 +304,7 @@ const events = [
   links: [
     { name: "公式サイト", url: "https://www.aeon.jp/sc/fujinomiya/event/event_e92311_as.html" }
   ],
-},
+  },
   {
   id: "event_20261007210420_xkfr7",
   title: "高座を飛び出せ！！ヘロQ落語演劇～落Q語～",
@@ -319,7 +319,7 @@ const events = [
     { name: "公式サイト", url: "https://heroq.com/" },
     { name: "X", url: "https://x.com/1heroq?s=11" }
   ],
-},
+  },
   {
   id: "event_20260927153929_ml1vf",
   title: "喫茶しーぷいへようこそ！3周年めぇ～っちゃ感謝祭【10部】",
@@ -335,7 +335,7 @@ const events = [
     { name: "公式サイト", url: "https://sheepui.com/2026/08/26/20260314e/" },
     { name: "X", url: "https://x.com/sheepui0110?s=11" }
   ],
-},
+  },
   {
   id: "event_20260927153929_ml1vf",
   title: "喫茶しーぷいへようこそ！3周年めぇ～っちゃ感謝祭【9部】",
@@ -351,7 +351,7 @@ const events = [
     { name: "公式サイト", url: "https://sheepui.com/2026/08/26/20260314e/" },
     { name: "X", url: "https://x.com/sheepui0110?s=11" }
   ],
-},
+  },
   {
   id: "event_20260927153408_ipsvb",
   title: "岸尾だいすけと野島裕史のHalloween Talk Party!",
@@ -366,7 +366,7 @@ const events = [
   links: [
     { name: "X", url: "https://x.com/senshu_seiyu?s=11" }
   ],
-},
+  },
   {
   id: "event_20260927152859_8ygff",
   title: "面会",
@@ -382,7 +382,7 @@ const events = [
     { name: "公式サイト", url: "https://www.seiyuroudokugeki-vorlesen.com/#schedule" },
     { name: "X", url: "https://x.com/vorlesen_info?s=11" }
   ],
-},
+  },
   {
   id: "event_20260927152113_1rgz1",
   title: "物語とおいしいの",
@@ -398,7 +398,7 @@ const events = [
     { name: "公式サイト", url: "https://nojicafe.peatix.com/" },
     { name: "X", url: "https://x.com/nojimakyodai?s=11" }
   ],
-},
+  },
   {
   id: "event_20260927151253_j12o5",
   title: "野島兄弟 2 on 1 オンライントーク会",
@@ -406,7 +406,7 @@ const events = [
   members: ["野島裕史さん", "野島健児さん"],
   isRegular: false,
   date: "2026-10-24",
-},
+  },
   {
   id: "event_20260927104252_fkql6",
   title: "声優トークショー＆オリジナル朗読劇 in 野々市",
@@ -424,7 +424,7 @@ const events = [
     { name: "Instagram", url: "https://www.instagram.com/ishikawakoeasobi?stkn=ZTV1NGpscXEwbncx" },
     { name: "Threads", url: "https://www.threads.com/@ishikawakoeasobi?igshid=NTc4MTIwNjQ2YQ==" }
   ],
-},
+  },
   {
   id: "event_20260923220815_kvr9o",
   title: "STONE FES. 2026",
@@ -440,7 +440,7 @@ const events = [
     { name: "公式サイト", url: "https://dr-stone.jp/stonefes2026/" },
     { name: "X", url: "https://x.com/stone_anime_off?s=11" }
   ],
-},
+  },
   {
   id: "event_20260923220330_adxcx",
   title: "超訳文学 太宰治 ～一人芝居、あるいは二人芝居～",
@@ -456,7 +456,7 @@ const events = [
     { name: "公式サイト", url: "https://www.fwinc.co.jp/rabbit-note-project/archive/ws-dazai/" },
     { name: "X", url: "https://x.com/rabbit_note_p?s=11" }
   ],
-},
+  },
   {
   id: "event_20260923215826_vjnii",
   title: "秋の夜長のゆったり配信",
@@ -472,7 +472,7 @@ const events = [
     { name: "公式サイト", url: "https://peatix.com/event/5190220" },
     { name: "X", url: "https://x.com/nojimakyodai?s=11" }
   ],
-},
+  },
   {
   id: "event_20260923140444_1al1k",
   title: "「下町やぶさか診療所」トークライブ",
@@ -487,8 +487,8 @@ const events = [
     { name: "公式サイト", url: "https://kbc.co.jp/r-radio/yabusaka-shinryojo/form.php" },
     { name: "X", url: "https://x.com/yabusaka_kbc?s=11" },
     { name: "配信ページ", url: "https://www.youtube.com/live/yrFazI40C2U?si=wc-NTzQpsVLGI9H_" }
-  ]
-},
+  ],
+  },
   {
   id: "event_20260923103252_lgry9",
   title: "野島兄弟のくじメイト特番",
@@ -501,7 +501,7 @@ const events = [
   links: [
     { name: "X", url: "https://x.com/animelo_staff?s=11" },
     { name: "配信ページ", url: "https://live.nicovideo.jp/watch/lv351304304?ref=lvapp_tanzaku_share_copy" }
-  ]
+  ],
   }
 ];
 
@@ -521,7 +521,7 @@ const regularSchedules = [
     { name: "X", url: "https://x.com/haruka_ryugu?s=11" }
   ],
   description: "開始・終了時刻は前後する可能性があります。",
-},
+  },
   {
   id: "event_20261031092911_7nclx",
   title: "TVアニメ「新テニスの王子様 U-17 WORLD CUP 決勝メンバー決定戦」",
@@ -536,7 +536,7 @@ const regularSchedules = [
     { name: "X", url: "https://x.com/shintenianime?s=11" }
   ],
   description: "毛利寿三郎(CV. 野島健児)\n自身の進退を賭けた試合も楽しむ、日本屈指のダブルスプレイヤー。その余裕は類まれな才能が裏打ちする。彼が努力嫌いを克服すれば、実力は天井知らず。",
-},
+  },
   {
   id: "event_20261017215146_u2q63",
   title: "ミュージカル「忍たま乱太郎」第16弾後伝 シリーズタイムワープ ～尼崎を巡って歌って大騒ぎ、入学説明会！の段～",
@@ -552,7 +552,7 @@ const regularSchedules = [
     { name: "公式サイト", url: "https://www.musical-nintama.jp/16koden/" },
     { name: "X", url: "https://x.com/nin_myu_info?s=11" }
   ],
-},
+  },
   {
   id: "event_20261017214343_2blxu",
   title: "「ミュージカル『忍たま乱太郎』第16弾 忍術学園学園祭」東京公演",
@@ -568,7 +568,7 @@ const regularSchedules = [
     { name: "公式サイト", url: "https://www.musical-nintama.jp/16fes/#wrapper" },
     { name: "X", url: "https://x.com/nin_myu_info?s=11" }
   ],
-},
+  },
   {
   id: "event_20261011090849_cy21c",
   title: "「ミュージカル『忍たま乱太郎』第16弾再演 タソガレドキで忍者修行！」大阪公演",
@@ -585,24 +585,7 @@ const regularSchedules = [
     { name: "X", url: "https://x.com/nin_myu_info?s=11" },
     { name: "YouTube", url: "https://youtube.com/channel/UCJWzq-AptBY7z4t58v_F1ug?si=ndRlawTmZ4FQ6iBH" }
   ],
-},
-  {
-  id: "event_20261011090849_cy21c",
-  title: "「ミュージカル『忍たま乱太郎』第16弾再演 タソガレドキで忍者修行！」東京公演",
-  type: "舞台",
-  members: ["野島悠生さん"],
-  isRegular: true,
-  startTime: "13:00",
-  venue: "東京ドームシティ シアターGロッソ",
-  startDate: "2026-10-09",
-  endDate: "2026-10-25",
-  prices: ["SS席・13000円", "S席・11000円", "A席・7000円", "U-18限定席・5000円", "親子ペア席・12000円"],
-  links: [
-    { name: "公式サイト", url: "https://www.musical-nintama.jp/" },
-    { name: "X", url: "https://x.com/nin_myu_info?s=11" },
-    { name: "YouTube", url: "https://youtube.com/channel/UCJWzq-AptBY7z4t58v_F1ug?si=ndRlawTmZ4FQ6iBH" }
-  ],
-},
+  },
   {
   id: "event_20261007205529_iz8ed",
   title: "日曜劇場「VIVANT」",
@@ -612,14 +595,14 @@ const regularSchedules = [
   startTime: "21:00",
   station: "TBS",
   startDate: "2026-10-04",
-    endDate: "2026-11-08",
+  endDate: "2026-11-08",
   links: [
     { name: "公式サイト", url: "https://www.tbs.co.jp/VIVANT_tbs/" },
     { name: "X", url: "https://x.com/tbs_vivant?s=11" },
     { name: "Instagram", url: "https://www.instagram.com/tbs_vivant?stkn=MXExOWo3aml1MnZzZg==" },
     { name: "TikTok", url: "https://www.tiktok.com/@vivant_tbs?lang=ja-JP&is_from_webapp=1&sender_device=mobile&sender_web_id=7690085629354673672" }
   ],
-},
+  },
   {
   id: "event_20260927103620_jfg5z",
   title: "朱色の仮面",
@@ -634,7 +617,7 @@ const regularSchedules = [
     { name: "X", url: "https://x.com/vermilion_pr?s=11" }
   ],
   description: "ヒエン(CV. 野島健児)\nリスブランの統治隊。\nゴウオンを父親のように強く慕っている。\nある出来事をきっかけにペルを憎むようになり、その行方を追う。",
-},
+  },
   {
   id: "event_20260923141315_hc0iv",
   title: "ミヤリサン製薬 ラジオ劇場「下町やぶさか診療所」",
@@ -648,8 +631,8 @@ const regularSchedules = [
   links: [
     { name: "公式サイト", url: "https://kbc.co.jp/r-radio/yabusaka-shinryojo/" },
     { name: "X", url: "https://x.com/yabusaka_kbc?s=11" }
-  ]
-},
+  ],
+  },
   {
   id: "event_20260923110920_sdoyj",
   title: "サイクリスト・ステーション ツアー・オブ・ジャパン",
@@ -660,6 +643,22 @@ const regularSchedules = [
   links: [
     { name: "公式サイト", url: "https://jfn-pods.com/program/24662" },
     { name: "X", url: "https://x.com/toj_info?s=11" }
-  ]
-}
+  ],
+  },
+  {
+  id: "event_20261011090849_cy21c",
+  title: "「ミュージカル『忍たま乱太郎』第16弾再演 タソガレドキで忍者修行！」東京公演",
+  type: "舞台",
+  members: ["野島悠生さん"],
+  isRegular: true,
+  venue: "東京ドームシティ シアターGロッソ",
+  startDate: "2026-10-09",
+  endDate: "2026-10-25",
+  prices: ["SS席・13000円", "S席・11000円", "A席・7000円", "U-18限定席・5000円", "親子ペア席・12000円"],
+  links: [
+    { name: "公式サイト", url: "https://www.musical-nintama.jp/" },
+    { name: "X", url: "https://x.com/nin_myu_info?s=11" },
+    { name: "YouTube", url: "https://youtube.com/channel/UCJWzq-AptBY7z4t58v_F1ug?si=ndRlawTmZ4FQ6iBH" }
+  ],
+  }
 ];
