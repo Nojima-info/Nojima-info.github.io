@@ -538,22 +538,6 @@ const regularSchedules = [
   description: "毛利寿三郎(CV. 野島健児)\n自身の進退を賭けた試合も楽しむ、日本屈指のダブルスプレイヤー。その余裕は類まれな才能が裏打ちする。彼が努力嫌いを克服すれば、実力は天井知らず。",
   },
   {
-  id: "event_20261017215146_u2q63",
-  title: "ミュージカル「忍たま乱太郎」第16弾後伝 シリーズタイムワープ ～尼崎を巡って歌って大騒ぎ、入学説明会！の段～",
-  type: "イベント",
-  members: ["野島悠生さん"],
-  isRegular: true,
-  startTime: "12:00",
-  venue: "尼崎市記念公園 ベイコム総合体育館",
-  startDate: "2026-12-12",
-  endDate: "2026-12-13",
-  prices: ["アリーナSS席・12000円", "アリーナSS席 / グッズ付き・15000円", "アリーナS席・10500円", "アリーナS席 / グッズ付き・13500円", "アリーナひな壇・9000円", "アリーナひな壇 / グッズ付き・12000円", "2階A席・7500円", "2階A席 / グッズ付き・10500円", "2階B席・7000円", "2階B席 / グッズ付き・10000円", "注釈付き2階席・6000円"],
-  links: [
-    { name: "公式サイト", url: "https://www.musical-nintama.jp/16koden/" },
-    { name: "X", url: "https://x.com/nin_myu_info?s=11" }
-  ],
-  },
-  {
   id: "event_20261007205529_iz8ed",
   title: "日曜劇場「VIVANT」",
   type: "ドラマ",
@@ -657,6 +641,21 @@ const regularSchedules = [
     { name: "公式サイト", url: "https://www.musical-nintama.jp/" },
     { name: "X", url: "https://x.com/nin_myu_info?s=11" },
     { name: "YouTube", url: "https://youtube.com/channel/UCJWzq-AptBY7z4t58v_F1ug?si=ndRlawTmZ4FQ6iBH" }
+  ],
+  },
+  {
+  id: "event_20261017215146_u2q63",
+  title: "ミュージカル「忍たま乱太郎」第16弾後伝 シリーズタイムワープ ～尼崎を巡って歌って大騒ぎ、入学説明会！の段～",
+  type: "イベント",
+  members: ["野島悠生さん"],
+  isRegular: true,
+  venue: "尼崎市記念公園 ベイコム総合体育館",
+  startDate: "2026-12-12",
+  endDate: "2026-12-13",
+  prices: ["アリーナSS席・12000円", "アリーナSS席 / グッズ付き・15000円", "アリーナS席・10500円", "アリーナS席 / グッズ付き・13500円", "アリーナひな壇・9000円", "アリーナひな壇 / グッズ付き・12000円", "2階A席・7500円", "2階A席 / グッズ付き・10500円", "2階B席・7000円", "2階B席 / グッズ付き・10000円", "注釈付き2階席・6000円"],
+  links: [
+    { name: "公式サイト", url: "https://www.musical-nintama.jp/16koden/" },
+    { name: "X", url: "https://x.com/nin_myu_info?s=11" }
   ],
   }
 ];
