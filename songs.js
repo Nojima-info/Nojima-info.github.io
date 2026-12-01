@@ -10,5 +10,6 @@ const songData = [
   {   title: "それは残像の消失点",   count: "5",   type: "original",   date: "2025-11-08",   work: "あんさんぶるスターズ！！",   singer: "null",   detail: "逆先夏目(CV. 野島健児)、風早巽(CV. 中澤まさとも)、漣ジュン(CV. 内田雄馬)、名都神無(CV. 榊原優希)、羽風薫(CV. 細貝圭)",   video: "oLHXfAft-SI",   },
   {   title: "Don’t Worry 〜モノタリナイ物語〜",   count: "1",   type: "original",   date: "2017-11-26",   singer: "野島健児",   video: "DQYuB7Wq8ZU",   end: 281,   },
   {   title: "after rain",   count: "1",   type: "original",   date: "2022-04-15",   singer: "野島健児",   video: "PBURulGO2iQ",   end: 263,   },
-  {   title: "Eccentric Party Night!! 追憶セレクションMix",   count: "5",   type: "original",   date: "2023-04-11",   work: "あんさんぶるスターズ！！",   singer: "五奇人",   detail: "逆先夏目(CV. 野島健児)、斎宮宗(CV. 高橋広樹)、朔間零(CV. 増田俊樹)、深海奏汰(CV. 西山宏太朗)、日々樹渉(CV. 江口拓也)",   video: "DM1caWKfXJU",   start: 17,   end: 155,   }
+  {   title: "Eccentric Party Night!! 追憶セレクションMix",   count: "5",   type: "original",   date: "2023-04-11",   work: "あんさんぶるスターズ！！",   singer: "五奇人",   detail: "逆先夏目(CV. 野島健児)、斎宮宗(CV. 高橋広樹)、朔間零(CV. 増田俊樹)、深海奏汰(CV. 西山宏太朗)、日々樹渉(CV. 江口拓也)",   video: "DM1caWKfXJU",   start: 17,   end: 155,   },
+  {   title: "Surprising Thanks!!",   count: "5",   type: "original",   date: "2024-05-16",   work: "あんさんぶるスターズ！！",   singer: "ESオールスターズ",   detail: "逆先夏目(CV. 野島健児) ほか",   video: "yXNrOslbpIM",   start: 16,   }
 ];
