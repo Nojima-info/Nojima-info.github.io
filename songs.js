@@ -4,5 +4,6 @@ const songData = [
   {   title: "after rain",   count: "1",   type: "original",   date: "2022-04-15",   singer: "野島健児",   video: "PBURulGO2iQ",   },
   {   title: "宿命",   count: "2",   type: "original",   date: "2023-08-12",   work: "針鋒対決",   singer: "顧青裴(CV. 野島裕史)、原煬(CV. 小野友樹)",   video: "l7TgNEr4jb4",   },
   {   title: "モリモリマッスルスル",   count: "2",   type: "original",   date: "2018-07-24",   singer: "野島裕史、福山潤",   video: "QJ5R5TEmTFE",   },
-  {   title: "サリシノハラ",   count: "1",   type: "cover",   date: "2014-11-05",   work: "ACTORS",   artist: "みきとP",   singer: "鑑香水月(CV. 野島健児)",   video: "5mPKASXfnow",   }
+  {   title: "サリシノハラ",   count: "1",   type: "cover",   date: "2014-11-05",   work: "ACTORS",   artist: "みきとP",   singer: "鑑香水月(CV. 野島健児)",   video: "5mPKASXfnow",   },
+  {   title: "Don’t Worry 〜モノタリナイ物語〜",   count: "1",   type: "original",   date: "2017-11-26",   singer: "野島健児",   video: "DQYuB7Wq8ZU",   }
 ];
