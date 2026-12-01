@@ -621,22 +621,6 @@ const regularSchedules = [
   ],
   },
   {
-  id: "event_20261031092911_7nclx",
-  title: "TVアニメ「新テニスの王子様 U-17 WORLD CUP 決勝メンバー決定戦」",
-  type: "アニメ",
-  members: ["野島健児さん"],
-  isRegular: true,
-  startTime: "00:00",
-  station: "テレビ東京 ほか",
-  startDate: "2026-10-01",
-  endDate: "2026-12-23",
-  links: [
-    { name: "公式サイト", url: "https://tenipuri.jp/u17/selection-match/" },
-    { name: "X", url: "https://x.com/shintenianime?s=11" }
-  ],
-  description: "毛利寿三郎(CV. 野島健児)\n自身の進退を賭けた試合も楽しむ、日本屈指のダブルスプレイヤー。その余裕は類まれな才能が裏打ちする。彼が努力嫌いを克服すれば、実力は天井知らず。",
-  },
-  {
   id: "event_20260927103620_jfg5z",
   title: "朱色の仮面",
   type: "アニメ",
@@ -651,5 +635,21 @@ const regularSchedules = [
     { name: "X", url: "https://x.com/vermilion_pr?s=11" }
   ],
   description: "ヒエン(CV. 野島健児)\nリスブランの統治隊。\nゴウオンを父親のように強く慕っている。\nある出来事をきっかけにペルを憎むようになり、その行方を追う。",
+  },
+  {
+  id: "event_20261031092911_7nclx",
+  title: "TVアニメ「新テニスの王子様 U-17 WORLD CUP 決勝メンバー決定戦」",
+  type: "アニメ",
+  members: ["野島健児さん"],
+  isRegular: true,
+  startTime: "00:00",
+  station: "テレビ東京 ほか",
+  startDate: "2026-10-01",
+  endDate: "2026-12-24",
+  links: [
+    { name: "公式サイト", url: "https://tenipuri.jp/u17/selection-match/" },
+    { name: "X", url: "https://x.com/shintenianime?s=11" }
+  ],
+  description: "毛利寿三郎(CV. 野島健児)\n自身の進退を賭けた試合も楽しむ、日本屈指のダブルスプレイヤー。その余裕は類まれな才能が裏打ちする。彼が努力嫌いを克服すれば、実力は天井知らず。",
   }
 ];
