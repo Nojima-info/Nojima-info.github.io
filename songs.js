@@ -8,5 +8,6 @@ const songData = [
   {   title: "Don’t Worry 〜モノタリナイ物語〜",   count: "1",   type: "original",   date: "2017-11-26",   singer: "野島健児",   video: "DQYuB7Wq8ZU",   },
   {   title: "虎視眈々",   count: "1",   type: "cover",   date: "2019-05-02",   work: "ACTORS",   artist: "梅とら",   singer: "鑑香水月(CV. 野島健児)",   video: "RCHbmtz_uAs",   },
   {   title: "白いスピード",   count: "2",   type: "original",   date: "2018-07-24",   singer: "野島裕史、福山潤",   video: "WbYi4QE5Pa8",   },
-  {   title: "feuillemort",   count: "4",   type: "original",   date: "2026-09-27",   work: "ディズニー スパークリンク・スターズ",   singer: "Endelore",   detail: "スー・シューヴリール(CV. 野島健児)、シャン・ロゼリスト(CV. 小林親弘)、ニコラ・ヴァニテール(CV. 佐藤悠雅)、リゼ・クラージュ(CV. 福原かつみ)",   video: "TOukkeEjhdQ",   end: 111,   }
+  {   title: "feuillemort",   count: "4",   type: "original",   date: "2026-09-27",   work: "ディズニー スパークリンク・スターズ",   singer: "Endelore",   detail: "スー・シューヴリール(CV. 野島健児)、シャン・ロゼリスト(CV. 小林親弘)、ニコラ・ヴァニテール(CV. 佐藤悠雅)、リゼ・クラージュ(CV. 福原かつみ)",   video: "TOukkeEjhdQ",   end: 111,   },
+  {   title: "それは残像の消失点",   count: "5",   type: "original",   date: "2025-11-08",   work: "あんさんぶるスターズ！！",   singer: "null",   detail: "逆先夏目(CV. 野島健児)、風早巽(CV. 中澤まさとも)、漣ジュン(CV. 内田雄馬)、名都神無(CV. 榊原優希)、羽風薫(CV. 細貝圭)",   video: "oLHXfAft-SI",   }
 ];
