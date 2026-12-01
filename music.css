@@ -1418,4 +1418,7 @@ padding:40px 16px 24px;
   #songTabs button {
     color: #000000;
   }
+  #songTabs button.active {
+    color: #000000;
+  }
 }
