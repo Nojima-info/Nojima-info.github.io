@@ -6,5 +6,6 @@ const songData = [
   {   title: "モリモリマッスルスル",   count: "2",   type: "original",   date: "2018-07-24",   singer: "野島裕史、福山潤",   video: "QJ5R5TEmTFE",   },
   {   title: "サリシノハラ",   count: "1",   type: "cover",   date: "2014-11-05",   work: "ACTORS",   artist: "みきとP",   singer: "鑑香水月(CV. 野島健児)",   video: "5mPKASXfnow",   },
   {   title: "Don’t Worry 〜モノタリナイ物語〜",   count: "1",   type: "original",   date: "2017-11-26",   singer: "野島健児",   video: "DQYuB7Wq8ZU",   },
-  {   title: "虎視眈々",   count: "1",   type: "cover",   date: "2019-05-02",   work: "ACTORS",   artist: "梅とら",   singer: "鑑香水月(CV. 野島健児)",   video: "RCHbmtz_uAs",   }
+  {   title: "虎視眈々",   count: "1",   type: "cover",   date: "2019-05-02",   work: "ACTORS",   artist: "梅とら",   singer: "鑑香水月(CV. 野島健児)",   video: "RCHbmtz_uAs",   },
+  {   title: "白いスピード",   count: "2",   type: "original",   date: "2018-07-24",   singer: "野島裕史、福山潤",   video: "WbYi4QE5Pa8",   }
 ];
