@@ -234,13 +234,16 @@ popup.id = 'musicPopup';
 const popupSongYear = document.createElement('div');
 const popupOriginalArtist = document.createElement('div');
 const popupSinger = document.createElement('div');
+const popupWork = document.createElement('div');
 popupSongYear.id = 'popupSongYear';
 popupOriginalArtist.id = 'popupOriginalArtist';
 popupSinger.id = 'popupSinger';
+popupWork.id = 'popupWork';
 popupSongTitle.after(
    popupSongYear,
    popupOriginalArtist,
-   popupSinger
+   popupSinger,
+   popupWork
 );
 const popupPlayPause = document.getElementById('popupPlayPause');
    const popupLoop = document.getElementById('popupLoop');
@@ -613,6 +616,9 @@ const singer = song.querySelector('p:nth-of-type(2)')?.textContent.trim() || '';
 popupSongYear.textContent = songYear;
 popupOriginalArtist.textContent = originalArtist;
 popupSinger.textContent = singer;
+const workText = song.querySelector('.song-work')?.textContent.trim() || '';
+popupWork.textContent = workText;
+popupWork.style.display = workText ? '' : 'none';
 updateFavoriteButton(song);
    document.getElementById('popupOriginal').href =
        `https://www.youtube.com/watch?v=${videoId}`;
@@ -829,13 +835,13 @@ function createSongCard(song) {
    songElement.innerHTML = `
 <div class="song-card">
 <h3>${song.title}</h3>
-${song.work ? `<div class="song-work">作品：${song.work}</div>` : ''}
 <div class="song-tags">
 <span class="song-tag">${year}年</span>
 <span class="song-tag">${song.type === 'original' ? 'オリジナル' : 'カバー'}</span>
 </div>
 <p>原曲：${song.artist}</p>
 <p>歌唱：${song.singer}</p>
+${song.work ? `<p class="song-work">作品：${song.work}</p>` : ''}
 ${song.detail ? `<p class="song-detail">${song.detail}</p>` : ''}
 <button
    type="button"

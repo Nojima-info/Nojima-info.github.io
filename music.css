@@ -1433,4 +1433,7 @@ padding:40px 16px 24px;
   #songTabs button.active {
     color: #000000;
   }
+  .song-card .play-button {
+    color: #000000;
+  }
 }
