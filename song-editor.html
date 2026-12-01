@@ -160,15 +160,6 @@ textarea {
 <option value="5">5人以上</option>
 </select>
 </label>
-<br><br>
-<label>
-           ユニット
-<input
-               type="text"
-               class="unit"
-               placeholder="ユニット名（任意）"
->
-</label>
 </div>
 </div>
 <br>
@@ -387,16 +378,6 @@ function createSongInput(number, data = {}) {
 </option>
 </select>
 </label>
-<br><br>
-<label>
-           ユニット
-<input
-               type="text"
-               class="unit"
-               placeholder="ユニット名（任意）"
-               value="${escapeHtml(data.unit || '')}"
->
-</label>
    `;
    songInputs.appendChild(songInput);
    return songInput;
@@ -434,9 +415,7 @@ function collectDraftData() {
            type:
                song.querySelector('.type')?.value || 'cover',
            count:
-               song.querySelector('.count')?.value || '1',
-           unit:
-               song.querySelector('.unit')?.value || ''
+               song.querySelector('.count')?.value || '1'
        });
    });
    return {
@@ -602,15 +581,6 @@ function createFirstSongInput() {
 </option>
 </select>
 </label>
-<br><br>
-<label>
-               ユニット
-<input
-                   type="text"
-                   class="unit"
-                   placeholder="ユニット名（任意）"
->
-</label>
 </div>
    `;
    songNumber = 1;
@@ -668,11 +638,6 @@ generateButton.addEventListener('click', () => {
        const count =
            song.querySelector('.count')
                ?.value || '1';
-       const unit =
-           song.querySelector('.unit')
-               ?.value
-               .trim() || '';
-
        // 曲名が空欄ならスキップ
        if (!title) {
            return;
@@ -683,7 +648,6 @@ generateButton.addEventListener('click', () => {
            count: count,
            type: type,
            date: date,
-           unit: unit,
            artist: artist,
            singer: singer,
            video: video
@@ -715,7 +679,6 @@ generateButton.addEventListener('click', () => {
                `    count: ${JSON.stringify(song.count)},`,
                `    type: ${JSON.stringify(song.type)},`,
                `    date: ${JSON.stringify(song.date)},`,
-               `    unit: ${JSON.stringify(song.unit)},`,
                `    artist: ${JSON.stringify(song.artist)},`,
                `    singer: ${JSON.stringify(song.singer)},`,
                `    video: ${JSON.stringify(song.video)}`
@@ -781,7 +744,7 @@ document.addEventListener(
    event => {
        if (
            event.target.matches(
-               '#videoId, #date, .title, .artist, .singer, .start, .end, .unit'
+               '#videoId, #date, .title, .artist, .singer, .start, .end'
            )
        ) {
            saveDraft();
