@@ -321,6 +321,13 @@ section > h2:nth-of-type(2) {
  line-height: 1.6;
 }
 
+.song-card p.song-artist,
+.song-card p.song-singer,
+.song-card p.song-work {
+ padding-left: 3em;
+ text-indent: -3em;
+}
+
 .song-card .song-work {
  margin: 9px 0;
  font-size: 16px;
@@ -1395,6 +1402,12 @@ body {
 }
 #popupOriginalArtist {
    margin-top: 8px;
+}
+#popupOriginalArtist,
+#popupSinger,
+#popupWork {
+   padding-left: 3em;
+   text-indent: -3em;
 }
 /* =========================
   Musicページのタイトル
