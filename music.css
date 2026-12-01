@@ -170,7 +170,9 @@ section > h2:nth-of-type(2) {
  color: var(--theme-white);
 }
 .search-box label {
- display: inline-block;
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
  margin: 7px 14px 7px 0;
  cursor: pointer;
  font-size: 17px;
@@ -1058,8 +1060,10 @@ display: flex;
    padding: 15px;
  }
  .search-box label {
-   display: block;
-   margin: 10px 0;
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   margin: 6px 16px 6px 0;
    padding: 4px 0;
  }
  .search-box input[type="checkbox"] {
