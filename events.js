@@ -494,6 +494,17 @@ const events = [
     { name: "公式サイト", url: "https://dr-stone.jp/stonefes2026/" },
     { name: "X", url: "https://x.com/stone_anime_off?s=11" }
   ],
+  },
+  {
+  id: "event_20261204103326_pm5fi",
+  title: "「ビリーと魔法のはじまり」公開日",
+  type: "映画",
+  members: ["野島瑠玖さん"],
+  isRegular: false,
+  date: "2026-12-04",
+  links: [
+    { name: "公式サイト", url: "https://www.disney.co.jp/movie/billie" }
+  ],
   }
 ];
 
