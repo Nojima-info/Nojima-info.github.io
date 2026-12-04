@@ -177,7 +177,6 @@ function createRegularScheduleDetail(schedule,closeCallback){
   info.className = "event-detail";
   const rows = [];
 
-  if(schedule.type){ rows.push(["種類",schedule.type]); }
   if(Array.isArray(schedule.members) && schedule.members.length > 0){
     rows.push(["出演者",schedule.members.join("、")]);
   }
@@ -538,7 +537,6 @@ function showEventDetail(event,detailContainer){
       : "";
     detail.innerHTML = `
       <dl>
-        <dt>種類</dt><dd>${event.type}</dd>
 <dt>出演者</dt><dd>${(event.members || []).join("、")}</dd>
 ${event.episodes ? `<dt>話数</dt><dd>${event.episodes}</dd>` : ""}
 ${event.openTime ? `<dt>開場時刻</dt><dd>${event.openTime}</dd>` : ""}
@@ -762,21 +760,6 @@ const eventLinksHtml =
 
         const dl =
           document.createElement("dl");
-
-        const typeDt =
-          document.createElement("dt");
-
-        typeDt.textContent =
-          "種類";
-
-        const typeDd =
-          document.createElement("dd");
-
-        typeDd.textContent =
-          event.type;
-
-        dl.appendChild(typeDt);
-        dl.appendChild(typeDd);
 
         if(
           Array.isArray(event.members) &&
