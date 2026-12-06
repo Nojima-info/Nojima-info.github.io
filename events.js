@@ -667,7 +667,7 @@ const regularSchedules = [
   id: "event_20261206105325_uhjod",
   title: "あんさんぶるスターズ！！ ACROSS THE STAGE",
   type: "ラジオ",
-  members: ["野島健児さん", "木津つばささん"],
+  members: ["野島健児さん", "山本一慶さん", "木津つばささん"],
   isRegular: true,
   startTime: "19:30",
   station: "TOKYO FM",
