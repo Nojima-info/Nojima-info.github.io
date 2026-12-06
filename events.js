@@ -662,5 +662,20 @@ const regularSchedules = [
     { name: "X", url: "https://x.com/shintenianime?s=11" }
   ],
   description: "毛利寿三郎(CV. 野島健児)\n自身の進退を賭けた試合も楽しむ、日本屈指のダブルスプレイヤー。その余裕は類まれな才能が裏打ちする。彼が努力嫌いを克服すれば、実力は天井知らず。",
+  },
+  {
+  id: "event_20261206105325_uhjod",
+  title: "あんさんぶるスターズ！！ ACROSS THE STAGE",
+  type: "ラジオ",
+  members: ["野島健児さん", "木津つばささん"],
+  isRegular: true,
+  startTime: "19:30",
+  station: "TOKYO FM",
+  startDate: "2026-12-12",
+  endDate: "2026-12-19",
+  links: [
+    { name: "公式サイト", url: "https://www.tfm.co.jp/f/es_across_stage/message" },
+    { name: "X", url: "https://x.com/es_acrossstage?s=11" }
+  ],
   }
 ];
