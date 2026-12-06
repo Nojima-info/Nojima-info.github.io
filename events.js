@@ -693,5 +693,19 @@ const regularSchedules = [
     { name: "公式サイト", url: "https://www.tfm.co.jp/f/es_across_stage/message" },
     { name: "X", url: "https://x.com/es_acrossstage?s=11" }
   ],
+  },
+  {
+  id: "event_20261206110524_7brzl",
+  title: "わんぱく！刀剣乱舞",
+  type: "アニメ",
+  members: ["野島健児さん"],
+  isRegular: true,
+  startTime: "21:54",
+  station: "TOKYO MX",
+  startDate: "2027-01-06",
+  links: [
+    { name: "公式サイト", url: "https://touken-ranbu.athree3pr.com/" },
+    { name: "X", url: "https://x.com/wnpk_tkrb_s?s=11" }
+  ],
   }
 ];
