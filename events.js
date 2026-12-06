@@ -707,5 +707,6 @@ const regularSchedules = [
     { name: "公式サイト", url: "https://touken-ranbu.athree3pr.com/" },
     { name: "X", url: "https://x.com/wnpk_tkrb_s?s=11" }
   ],
+  description: "なんかいたろうちょうそん(CV. 野島健児)\n武市半平太が使ったとされる打刀。\n主の困りごとに対して、ユニークなアイデアを提案するのが得意。突飛と理知の間に揺蕩うちょっぴり不思議な学者先生。",
   }
 ];
