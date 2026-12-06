@@ -708,5 +708,24 @@ const regularSchedules = [
     { name: "X", url: "https://x.com/wnpk_tkrb_s?s=11" }
   ],
   description: "なんかいたろうちょうそん(CV. 野島健児)\n武市半平太が使ったとされる打刀。\n主の困りごとに対して、ユニークなアイデアを提案するのが得意。突飛と理知の間に揺蕩うちょっぴり不思議な学者先生。",
+  },
+  {
+  id: "event_20261206111727_wrfo9",
+  title: "鎧真伝サムライトルーパー",
+  type: "アニメ",
+  members: ["野島裕史さん"],
+  isRegular: true,
+  startTime: "23:30",
+  station: "TOKYO MX ほか",
+  startDate: "2026-07-07",
+  endDate: "2026-09-22",
+  links: [
+    { name: "公式サイト", url: "https://www.samurai-trooper.net/" },
+    { name: "X", url: "https://x.com/samuraitroo_pr?s=11" },
+    { name: "TikTok", url: "https://www.tiktok.com/@samuraitroo_pr?_r=1&_t=ZS-9BzOww3omIC" },
+    { name: "Instagram", url: "https://www.instagram.com/samuraitroo_pr?cnvx=bmppejltYWJkbXRr" },
+    { name: "YouTube", url: "https://youtube.com/@samuraitroo_pr?si=ZxgU6tB75oUAepy4" }
+  ],
+  description: "羽柴当麻(CV. 野島裕史)\n空のヨロイギア「天空」を発動する、「智」の心を持った初代サムライトルーパーのひとり。",
   }
 ];
