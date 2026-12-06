@@ -505,6 +505,22 @@ const events = [
   links: [
     { name: "公式サイト", url: "https://www.disney.co.jp/movie/billie" }
   ],
+  },
+  {
+  id: "event_20261206110231_eq4od",
+  title: "グラブル生放送 年の瀬特別版",
+  type: "イベント",
+  members: ["野島健児さん", "小野友樹さん", "加藤英美里さん", "東山奈央さん", "白石稔さん", "星野貴紀さん", "中島愛さん", "大橋彩香さん", "七瀬彩夏さん", "坂泰斗さん"],
+  isRegular: false,
+  date: "2026-12-27",
+  startTime: "15:40",
+  endTime: "18:10",
+  venue: "東京ビッグサイト 東展示棟",
+  prices: ["入場券・6000円", "入場券＋VR天司Lite体験権・6500円", "入場券＋VRガールズLite体験権・6500円", "入場券＋VRワムデュスLite体験権・6500円", "入場券＋VRイーウィヤLite体験権・6500円", "入場券＋謎解き「禁■ ～脱出を禁ずる～」体験権・7000円", "入場券＋グッズセレクションセット・19000円"],
+  links: [
+    { name: "公式サイト", url: "https://fes.granbluefantasy.jp/" },
+    { name: "X", url: "https://x.com/granbluefantasy?s=11" }
+  ],
   }
 ];
 
