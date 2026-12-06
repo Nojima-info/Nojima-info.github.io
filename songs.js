@@ -13,5 +13,6 @@ const songData = [
   {   title: "Eccentric Party Night!! 追憶セレクションMix",   count: "5",   type: "original",   date: "2023-04-11",   work: "あんさんぶるスターズ！！",   singer: "五奇人",   detail: "逆先夏目(CV. 野島健児)、斎宮宗(CV. 高橋広樹)、朔間零(CV. 増田俊樹)、深海奏汰(CV. 西山宏太朗)、日々樹渉(CV. 江口拓也)",   video: "DM1caWKfXJU",   start: 17,   end: 155,   },
   {   title: "Surprising Thanks!!",   count: "5",   type: "original",   date: "2024-05-16",   work: "あんさんぶるスターズ！！",   singer: "ESオールスターズ",   detail: "逆先夏目(CV. 野島健児) ほか",   video: "yXNrOslbpIM",   start: 16,   },
   {   title: "BRIGHTEST STARS!!",   count: "5",   type: "original",   date: "2025-04-24",   work: "あんさんぶるスターズ！！",   singer: "逆先夏目(CV. 野島健児) ほか",   video: "InzSJ6v7Nrw",   start: 9,   end: 142,   },
-  {   title: "One with One",   count: "5",   type: "original",   date: "2024-04-15",   work: "あんさんぶるスターズ！！",   singer: "ESオールスターズ",   detail: "逆先夏目(CV. 野島健児) ほか",   video: "xJd6aFNqE5k",   start: 8,   end: 167,   }
+  {   title: "One with One",   count: "5",   type: "original",   date: "2024-04-15",   work: "あんさんぶるスターズ！！",   singer: "ESオールスターズ",   detail: "逆先夏目(CV. 野島健児) ほか",   video: "xJd6aFNqE5k",   start: 8,   end: 167,   },
+  {   title: "Majestic Magic",   count: "5",   type: "original",   date: "2021-06-08",   work: "あんさんぶるスターズ！！",   singer: "Switch × Eden",   detail: "逆先夏目(CV. 野島健児)、青葉つむぎ(CV. 石川界人)、七種茨(CV. 逢坂良太)、漣ジュン(CV. 内田雄馬)、巴日和(CV. 花江夏樹)、春川宙(CV. 山本和臣)、乱凪砂(CV. 諏訪部順一)",   video: "rah_1V44P-M",   start: 5,   end: 151,   }
 ];
