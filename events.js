@@ -521,6 +521,18 @@ const events = [
     { name: "公式サイト", url: "https://fes.granbluefantasy.jp/" },
     { name: "X", url: "https://x.com/granbluefantasy?s=11" }
   ],
+  },
+  {
+  id: "event_20261210092821_9adq4",
+  title: "「ゴールデンカムイ」劇場先行版「暴走列車編」公開日",
+  type: "映画",
+  members: ["野島裕史さん"],
+  isRegular: false,
+  date: "2027-03-26",
+  links: [
+    { name: "公式サイト", url: "https://kamuy-anime.com/" },
+    { name: "X", url: "https://x.com/kamuy_anime?s=11" }
+  ],
   }
 ];
 
