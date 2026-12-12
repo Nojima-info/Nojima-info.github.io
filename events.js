@@ -533,6 +533,18 @@ const events = [
     { name: "公式サイト", url: "https://kamuy-anime.com/" },
     { name: "X", url: "https://x.com/kamuy_anime?s=11" }
   ],
+  },
+  {
+  id: "event_20261212164805_f1jn4",
+  title: "「レイトン教授と蒸気の新世界」発売日",
+  type: "その他",
+  members: ["野島健児さん"],
+  isRegular: false,
+  date: "2026-12-10",
+  links: [
+    { name: "公式サイト", url: "https://www.layton.jp/jouki/" },
+    { name: "X", url: "https://x.com/l5_layton?s=11" }
+  ],
   }
 ];
 
