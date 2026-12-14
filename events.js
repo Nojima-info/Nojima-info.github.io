@@ -545,6 +545,21 @@ const events = [
     { name: "公式サイト", url: "https://www.layton.jp/jouki/" },
     { name: "X", url: "https://x.com/l5_layton?s=11" }
   ],
+  },
+  {
+  id: "event_20261214143027_rq23x",
+  title: "「桃源暗鬼 Crimson Inferno」リリース日",
+  type: "その他",
+  members: ["野島健児さん"],
+  isRegular: false,
+  date: "2026-12-15",
+  startTime: "12:00",
+  links: [
+    { name: "公式サイト", url: "https://tougenanki-crimsoninferno.com/" },
+    { name: "X", url: "https://x.com/tougenanki_ci?s=11" },
+    { name: "YouTube", url: "https://youtube.com/@tougenankigame?si=_lWB5VCXetGlbMUm" },
+    { name: "TikTok", url: "https://www.tiktok.com/@tougenanki_ci?_r=1&_t=ZS-9CDEAAGEolQ" }
+  ],
   }
 ];
 
