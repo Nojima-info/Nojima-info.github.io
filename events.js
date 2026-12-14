@@ -779,5 +779,18 @@ const regularSchedules = [
     { name: "X", url: "https://x.com/shintenianime?s=11" }
   ],
   description: "毛利寿三郎(CV. 野島健児)\n自身の進退を賭けた試合も楽しむ、日本屈指のダブルスプレイヤー。その余裕は類まれな才能が裏打ちする。彼が努力嫌いを克服すれば、実力は天井知らず。",
+  },
+  {
+  id: "event_20261214150508_v7r2g",
+  title: "プロジェクト・ランウェイ22",
+  type: "その他",
+  members: ["野島健児さん"],
+  isRegular: true,
+  venue: "WOWOW",
+  startDate: "2027-01-12",
+  endDate: "2027-01-26",
+  links: [
+    { name: "公式サイト", url: "https://www.wowow.co.jp/detail/207815/001/01" }
+  ],
   }
 ];
