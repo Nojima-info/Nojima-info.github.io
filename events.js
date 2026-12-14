@@ -560,6 +560,18 @@ const events = [
     { name: "YouTube", url: "https://youtube.com/@tougenankigame?si=_lWB5VCXetGlbMUm" },
     { name: "TikTok", url: "https://www.tiktok.com/@tougenanki_ci?_r=1&_t=ZS-9CDEAAGEolQ" }
   ],
+  },
+  {
+  id: "event_20261214145919_m40rh",
+  title: "「Fate/EXTRA Record」発売日",
+  type: "その他",
+  members: ["野島裕史さん"],
+  isRegular: false,
+  date: "2027-01-28",
+  links: [
+    { name: "公式サイト", url: "https://fate-extra-record.typemoon.com/" },
+    { name: "X", url: "https://x.com/fate_ex_record?s=11" }
+  ],
   }
 ];
 
