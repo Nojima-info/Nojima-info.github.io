@@ -788,7 +788,6 @@ const regularSchedules = [
   isRegular: true,
   venue: "WOWOW",
   startDate: "2027-01-12",
-  endDate: "2027-01-26",
   links: [
     { name: "公式サイト", url: "https://www.wowow.co.jp/detail/207815/001/01" }
   ],
