@@ -808,5 +808,19 @@ const regularSchedules = [
     { name: "YouTube", url: "https://youtube.com/@starwarsjp?si=lhICiSstwPT-YRpW" },
     { name: "TikTok", url: "https://www.tiktok.com/@starwarsjapan?_r=1&_t=ZS-9CGBfXTHLWO" }
   ],
+  },
+  {
+  id: "event_20261216082118_cqml7",
+  title: "俺が100日で王になる",
+  type: "アニメ",
+  members: ["野島健児さん"],
+  isRegular: true,
+  startTime: "01:15",
+  station: "フジテレビ「B8station」",
+  startDate: "2027-01-07",
+  links: [
+    { name: "公式サイト", url: "https://100nichi-o.com/" }
+  ],
+  description: "レイ・ワン(CV. 野島健児)\n最強の魔法使い。かつてレツが出した「禁魔令」に反抗して戦いを挑むも敗北。現在は正体を隠し、弟子のランとともに第九区の劇場でひっそりと子供たちに禁魔令への反抗心を植え付けようとしている。",
   }
 ];
