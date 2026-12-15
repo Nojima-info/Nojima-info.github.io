@@ -791,5 +791,22 @@ const regularSchedules = [
   links: [
     { name: "公式サイト", url: "https://www.wowow.co.jp/detail/207815/001/01" }
   ],
+  },
+  {
+  id: "event_20261216081752_ie2li",
+  title: "スター・ウォーズ：アソーカ",
+  type: "ドラマ",
+  members: ["野島健児さん"],
+  isRegular: true,
+  station: "ディズニープラス",
+  startDate: "2027-01-20",
+  links: [
+    { name: "公式サイト", url: "https://starwars.disney.co.jp/" },
+    { name: "X", url: "https://x.com/starwarsjapan?s=11" },
+    { name: "Facebook", url: "https://www.facebook.com/share/1H3Y4wGsZy/?mibextid=wwXIfr" },
+    { name: "Instagram", url: "https://www.instagram.com/starwarsjapan?knvt=cTllNTlxbGNhcTE5" },
+    { name: "YouTube", url: "https://youtube.com/@starwarsjp?si=lhICiSstwPT-YRpW" },
+    { name: "TikTok", url: "https://www.tiktok.com/@starwarsjapan?_r=1&_t=ZS-9CGBfXTHLWO" }
+  ],
   }
 ];
