@@ -822,5 +822,19 @@ const regularSchedules = [
     { name: "公式サイト", url: "https://100nichi-o.com/" }
   ],
   description: "レイ・ワン(CV. 野島健児)\n最強の魔法使い。かつてレツが出した「禁魔令」に反抗して戦いを挑むも敗北。現在は正体を隠し、弟子のランとともに第九区の劇場でひっそりと子供たちに禁魔令への反抗心を植え付けようとしている。",
+  },
+  {
+  id: "event_20261217224052_i2qpc",
+  title: "Hacks／ハックス ～人生はコメディ～",
+  type: "ドラマ",
+  members: ["野島裕史さん"],
+  isRegular: true,
+  startTime: "06:00",
+  station: "WOWOW",
+  startDate: "2027-01-24",
+  endDate: "2027-01-31",
+  links: [
+    { name: "公式サイト", url: "https://www.wowow.co.jp/detail/208059?utm_source=twitter_drama_kaigai&utm_medium=social&utm_campaign=261216_twkd_0123" }
+  ],
   }
 ];
