@@ -573,6 +573,19 @@ const events = [
     { name: "TikTok", url: "https://www.tiktok.com/@tougenanki_ci?_r=1&_t=ZS-9CDEAAGEolQ" }
   ],
   description: "桃熱亮介(CV. 野島健児)\n元桃太郎の隊長。過去に鬼を残酷に虐殺して罷免された経歴を持つ。現在は研究員として過ごしているが、穏やかな微笑みの裏に鬼への歪んだ研究欲を隠している。",
+  },
+  {
+  id: "event_20261219001609_a17o1",
+  title: "The Reading 花の園 Special Boom",
+  type: "イベント",
+  members: ["野島健児さん", "関智一さん", "松風雅也さん"],
+  isRegular: false,
+  date: "2027-02-07",
+  venue: "アニメイトシアター",
+  links: [
+    { name: "公式サイト", url: "https://startflowers.com/SFreading/" },
+    { name: "X", url: "https://x.com/sfreading?s=11" }
+  ],
   }
 ];
 
