@@ -615,6 +615,21 @@ const events = [
     { name: "公式サイト", url: "https://tiget.net/events/546912" },
     { name: "X", url: "https://x.com/va0324?s=11" }
   ],
+  },
+  {
+  id: "event_20261224094550_aypct",
+  title: "弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった",
+  type: "アニメ",
+  members: ["野島裕史さん"],
+  isRegular: false,
+  date: "2026-12-20",
+  startTime: "23:30",
+  episodes: "EPISODE. 12",
+  station: "AT-X ほか",
+  links: [
+    { name: "公式サイト", url: "yowaki-max-anime.com" },
+    { name: "X", url: "https://x.com/yowaki_max?s=11" }
+  ],
   }
 ];
 
