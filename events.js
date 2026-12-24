@@ -601,6 +601,20 @@ const events = [
   links: [
     { name: "公式サイト", url: "https://haikyu.jp/haikyufesta2027/#stage-day2" }
   ],
+  },
+  {
+  id: "event_20261224093458_6qz0l",
+  title: "野島健児新年会2027",
+  type: "配信",
+  members: ["野島健児さん", "ヴェートーベンさん"],
+  isRegular: false,
+  date: "2027-01-23",
+  deliveryPlace: "zoom",
+  prices: ["3000円"],
+  links: [
+    { name: "公式サイト", url: "https://tiget.net/events/546912" },
+    { name: "X", url: "https://x.com/va0324?s=11" }
+  ],
   }
 ];
 
