@@ -878,5 +878,20 @@ const regularSchedules = [
   links: [
     { name: "公式サイト", url: "https://www.wowow.co.jp/detail/208059?utm_source=twitter_drama_kaigai&utm_medium=social&utm_campaign=261216_twkd_0123" }
   ],
+  },
+  {
+  id: "event_20261224094207_85j7n",
+  title: "転生したら剣でしたII",
+  type: "アニメ",
+  members: ["野島裕史さん"],
+  isRegular: true,
+  startTime: "00:00",
+  station: "TOKYO MX ほか",
+  startDate: "2026-10-08",
+  endDate: "2026-12-24",
+  links: [
+    { name: "公式サイト", url: "tenken-anime.com" },
+    { name: "X", url: "https://x.com/tenken_official?s=11" }
+  ],
   }
 ];
