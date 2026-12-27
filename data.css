@@ -1,6 +1,6 @@
 .data-filters{margin:16px 0}
 .data-filter-group{margin-bottom:12px}
-.data-filter-group h3{margin:0 0 6px;font-size:.85rem;color:var(--main-color-dark)}
+.data-filter-group h3{margin:0 0 8px;font-size:1.05rem;color:var(--main-color-dark)}
 .data-chips{display:flex;flex-wrap:wrap;gap:6px}
 .data-chip{padding:4px 12px;border:1px solid var(--border-color);border-radius:999px;background:var(--surface-color);color:var(--text-color);font-size:.85rem;cursor:pointer}
 .data-chip.active{background:var(--main-color);border-color:var(--main-color);color:#333;font-weight:bold}

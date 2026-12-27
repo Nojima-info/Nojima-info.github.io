@@ -1,7 +1,7 @@
 (function () {
   var performers = ["すべて", "昭生", "裕史", "健児", "透也", "悠生", "瑠玖"];
   var types = ["すべて", "アニメ", "OVA", "アニメ映画", "吹き替え（ドラマ）", "吹き替え（映画）", "ラジオ"];
-  var state = { performer: "すべて", type: "すべて", tag: null, openId: null, summary: null };
+  var state = { performer: "すべて", type: "すべて", tags: [], openId: null, summary: null };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -47,7 +47,7 @@
       if (ps.indexOf(state.performer) === -1) return false;
     }
     if (state.type !== "すべて" && w.type !== state.type) return false;
-    if (state.tag && (w.tags || []).indexOf(state.tag) === -1) return false;
+    for (var i = 0; i < state.tags.length; i++) { if ((w.tags || []).indexOf(state.tags[i]) === -1) return false; }
     return true;
   }
   function detailHtml(w) {
@@ -131,7 +131,14 @@
     chips("performerChips", performers, state.performer, function (v) { state.performer = v; render(); },
       function (v) { return v === "すべて" ? v : v + "さん"; });
     chips("typeChips", types, state.type, function (v) { state.type = v; render(); });
-    chips("tagChips", allTags(), state.tag, function (v) { state.tag = (state.tag === v ? null : v); render(); });
+    chips("tagChips", allTags(), null, function (v) {
+      var i = state.tags.indexOf(v);
+      if (i === -1) state.tags.push(v); else state.tags.splice(i, 1);
+      render();
+    });
+    document.querySelectorAll("#tagChips .data-chip").forEach(function (b) {
+      if (state.tags.indexOf(b.textContent) !== -1) b.classList.add("active");
+    });
     var list = worksData.filter(matches);
     document.getElementById("dataCount").textContent = "全" + worksData.length + "作品中 " + list.length + "件を表示";
     var el = document.getElementById("worksList");
