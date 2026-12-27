@@ -111,13 +111,12 @@
       h += '<h4 class="work-section-title">キャラクター紹介</h4><div class="episode-body">' + esc(intro) + "</div>";
     }
     h += '<h4 class="work-section-title">各話詳細</h4>';
-    h += '<button type="button" class="work-close-button work-close-button-top" data-close="1">閉じる</button>';
     if (w.otherText) {
       h += '<div class="episode-body">' + esc(w.otherText) + "</div>";
     }
     (w.episodes || []).forEach(function (e) {
       if (e.heading) {
-        h += '<details class="episode"><summary>' + esc(e.heading) + '</summary><div class="episode-body">' + esc(e.text) + "</div></details>";
+        h += '<details class="episode"><summary>' + esc(e.heading) + '</summary><div class="episode-body">' + esc(e.text) + '</div><button type="button" class="episode-close-button">閉じる</button></details>';
       } else {
         h += '<div class="episode-body">' + esc(e.text) + "</div>";
       }
@@ -143,6 +142,9 @@
         d.innerHTML = detailHtml(w);
         d.querySelectorAll("[data-close]").forEach(function (btn) {
           btn.addEventListener("click", function () { state.openId = null; render(); });
+        });
+        d.querySelectorAll(".episode-close-button").forEach(function (btn) {
+          btn.addEventListener("click", function () { btn.closest("details").open = false; });
         });
         el.appendChild(d.firstChild);
       } else {

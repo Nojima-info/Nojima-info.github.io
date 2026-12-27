@@ -28,7 +28,8 @@
 .review-placeholder{padding:12px;border:1px dashed var(--border-color);border-radius:8px;font-size:.88rem;opacity:.8}
 .work-close-button{display:block;width:100%;margin-top:16px;padding:10px;border:1px solid var(--border-color);border-radius:8px;background:var(--surface-color);color:var(--text-color);font-size:.95rem;font-weight:bold;cursor:pointer}
 .work-close-button:hover{background:var(--main-color-light)}
-.work-close-button-top{margin:0 0 10px}
+.episode-close-button{display:block;width:calc(100% - 24px);margin:0 12px 12px;padding:8px;border:1px solid var(--border-color);border-radius:8px;background:var(--surface-color);color:var(--text-color);font-size:.9rem;font-weight:bold;cursor:pointer}
+.episode-close-button:hover{background:var(--main-color-light)}
 .data-summaries{margin-top:32px}
 .data-summary-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .data-summary-buttons button{padding:12px 8px;border:1px solid var(--border-color);border-radius:10px;background:var(--surface-color);color:var(--text-color);font-size:.9rem;font-weight:bold;cursor:pointer}
