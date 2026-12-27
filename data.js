@@ -1,7 +1,7 @@
 (function () {
   var performers = ["すべて", "昭生", "裕史", "健児", "透也", "悠生", "瑠玖"];
   var types = ["すべて", "アニメ", "OVA", "アニメ映画", "吹き替え（ドラマ）", "吹き替え（映画）", "ラジオ"];
-  var state = { performer: "すべて", type: "すべて", tags: [], openId: null, summary: null };
+  var state = { performers: [], types: [], tags: [], openId: null, summary: null };
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -42,11 +42,12 @@
     });
   }
   function matches(w) {
-    if (state.performer !== "すべて") {
+    if (state.performers.length) {
       var ps = [w.performer].concat(w.coPerformers || []);
-      if (ps.indexOf(state.performer) === -1) return false;
+      var hit = state.performers.some(function (p) { return ps.indexOf(p) !== -1; });
+      if (!hit) return false;
     }
-    if (state.type !== "すべて" && w.type !== state.type) return false;
+    if (state.types.length && state.types.indexOf(w.type) === -1) return false;
     for (var i = 0; i < state.tags.length; i++) { if ((w.tags || []).indexOf(state.tags[i]) === -1) return false; }
     return true;
   }
@@ -128,9 +129,29 @@
     return h;
   }
   function render() {
-    chips("performerChips", performers, state.performer, function (v) { state.performer = v; render(); },
-      function (v) { return v === "すべて" ? v : v + "さん"; });
-    chips("typeChips", types, state.type, function (v) { state.type = v; render(); });
+    chips("performerChips", performers, null, function (v) {
+      if (v === "すべて") state.performers = [];
+      else {
+        var i = state.performers.indexOf(v);
+        if (i === -1) state.performers.push(v); else state.performers.splice(i, 1);
+      }
+      render();
+    }, function (v) { return v === "すべて" ? v : v + "さん"; });
+    document.querySelectorAll("#performerChips .data-chip").forEach(function (b) {
+      var v = b.textContent.replace(/さん$/, "");
+      if ((v === "すべて" && !state.performers.length) || state.performers.indexOf(v) !== -1) b.classList.add("active");
+    });
+    chips("typeChips", types, null, function (v) {
+      if (v === "すべて") state.types = [];
+      else {
+        var i = state.types.indexOf(v);
+        if (i === -1) state.types.push(v); else state.types.splice(i, 1);
+      }
+      render();
+    });
+    document.querySelectorAll("#typeChips .data-chip").forEach(function (b) {
+      if ((b.textContent === "すべて" && !state.types.length) || state.types.indexOf(b.textContent) !== -1) b.classList.add("active");
+    });
     chips("tagChips", allTags(), null, function (v) {
       var i = state.tags.indexOf(v);
       if (i === -1) state.tags.push(v); else state.tags.splice(i, 1);
