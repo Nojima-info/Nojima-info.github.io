@@ -54,8 +54,17 @@
     var h = '<div class="work-detail"><h3 data-close="1">' + esc(w.title) + "</h3>";
     if (w.totalLabel) h += '<p class="work-total">' + esc(w.totalLabel) + "</p>";
     h += '<dl class="work-info">';
+    var seriesRows = (w.infoExtra || []).filter(function (r) { return /^第.+シリーズ/.test(r.label); });
     if (w.year) h += "<dt>" + esc(w.yearLabel || "放送開始年") + "</dt><dd>" + esc(w.year) + "年</dd>";
-    if (w.age) h += "<dt>" + esc(w.ageLabel || "放送当時の年齢") + "</dt><dd>" + esc(w.age) + "</dd>";
+    if (seriesRows.length) {
+      var ageLines = seriesRows.map(function (r) {
+        var m = r.value.match(/(\d+歳)/);
+        return r.label + "・" + (m ? m[1] : "");
+      });
+      h += "<dt>" + esc(w.ageLabel || "放送当時の年齢") + '</dt><dd class="work-role">' + esc(ageLines.join("\n")) + "</dd>";
+    } else if (w.age) {
+      h += "<dt>" + esc(w.ageLabel || "放送当時の年齢") + "</dt><dd>" + esc(w.age) + "</dd>";
+    }
     if (w.role) {
       var roleText = w.role;
       if (roleText.indexOf("、") !== -1 && roleText.length > 14) {
@@ -73,7 +82,9 @@
     }
     var notes = [];
     (w.infoExtra || []).forEach(function (r) {
-      if (/注記/.test(r.label) || (!r.label && /^※/.test(r.value))) {
+      if (/^第.+シリーズ/.test(r.label)) {
+        /* シリーズ行は年齢欄にまとめて表示 */
+      } else if (/注記/.test(r.label) || (!r.label && /^※/.test(r.value))) {
         if (r.value && !/^※\d?$/.test(r.value)) notes.push(r.value);
       } else {
         h += "<dt>" + esc(r.label) + "</dt><dd>" + esc(r.value) + "</dd>";
@@ -100,6 +111,7 @@
       h += '<h4 class="work-section-title">キャラクター紹介</h4><div class="episode-body">' + esc(intro) + "</div>";
     }
     h += '<h4 class="work-section-title">各話詳細</h4>';
+    h += '<button type="button" class="work-close-button work-close-button-top" data-close="1">閉じる</button>';
     if (w.otherText) {
       h += '<div class="episode-body">' + esc(w.otherText) + "</div>";
     }

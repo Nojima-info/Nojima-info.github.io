@@ -14,9 +14,8 @@
 .work-detail h3{margin:0 0 10px;font-size:1.15rem;cursor:pointer}
 .work-total{margin:-6px 0 10px;font-size:.92rem;font-weight:bold;color:var(--main-color-dark)}
 .work-info{font-size:.92rem;line-height:1.9}
-.work-info dt{display:inline-block;width:8.5em;font-weight:bold;color:var(--main-color-dark)}
-.work-info dd{display:inline;margin:0}
-.work-info dd::after{content:"";display:block}
+.work-info dt{display:inline-block;width:8.5em;font-weight:bold;color:var(--main-color-dark);vertical-align:top}
+.work-info dd{display:inline-block;width:calc(100% - 8.5em);margin:0;vertical-align:top}
 .work-role{white-space:pre-wrap}
 .work-notes{margin-top:4px;font-size:.78rem;opacity:.75;line-height:1.6}
 .work-section-title{margin:18px 0 8px;padding-left:8px;border-left:4px solid var(--main-color);font-size:1rem}
@@ -29,6 +28,7 @@
 .review-placeholder{padding:12px;border:1px dashed var(--border-color);border-radius:8px;font-size:.88rem;opacity:.8}
 .work-close-button{display:block;width:100%;margin-top:16px;padding:10px;border:1px solid var(--border-color);border-radius:8px;background:var(--surface-color);color:var(--text-color);font-size:.95rem;font-weight:bold;cursor:pointer}
 .work-close-button:hover{background:var(--main-color-light)}
+.work-close-button-top{margin:0 0 10px}
 .data-summaries{margin-top:32px}
 .data-summary-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .data-summary-buttons button{padding:12px 8px;border:1px solid var(--border-color);border-radius:10px;background:var(--surface-color);color:var(--text-color);font-size:.9rem;font-weight:bold;cursor:pointer}
