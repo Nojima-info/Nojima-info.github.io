@@ -13,19 +13,30 @@
       return '<a href="' + u + '" target="_blank" rel="noopener">' + u + "</a>";
     });
   }
+  var tagOrder = [
+    "役名あり", "役名なし", "主演作", "一人多役",
+    "小学生", "中学生", "高校生", "大学生", "兄", "弟", "既婚者", "父親",
+    "実在人物", "人外", "故人", "生死不明", "方言", "R-15＋",
+    "昭生さん出演作", "健児さん出演作", "透也さん出演作",
+    "ジュンギさん出演作", "ジンさん出演作", "ドンウォンさん出演作",
+    "ARIA", "イナズマ", "うたわれるもの", "シャナ", "プリキュア",
+    "ポケモン", "ラーゼフォン", "ロックマンエグゼ", "ロミジュリ", "1950"
+  ];
   function allTags() {
     var set = {};
     worksData.forEach(function (w) { (w.tags || []).forEach(function (t) { set[t] = true; }); });
-    return Object.keys(set);
+    var ordered = tagOrder.filter(function (t) { return set[t]; });
+    Object.keys(set).forEach(function (t) { if (ordered.indexOf(t) === -1) ordered.push(t); });
+    return ordered;
   }
-  function chips(elId, items, current, onClick) {
+  function chips(elId, items, current, onClick, labelFn) {
     var el = document.getElementById(elId);
     el.innerHTML = "";
     items.forEach(function (v) {
       var b = document.createElement("button");
       b.type = "button";
       b.className = "data-chip" + (current === v ? " active" : "");
-      b.textContent = v;
+      b.textContent = labelFn ? labelFn(v) : v;
       b.addEventListener("click", function () { onClick(v); });
       el.appendChild(b);
     });
@@ -41,25 +52,54 @@
   }
   function detailHtml(w) {
     var h = '<div class="work-detail"><h3 data-close="1">' + esc(w.title) + "</h3>";
+    if (w.totalLabel) h += '<p class="work-total">' + esc(w.totalLabel) + "</p>";
     h += '<dl class="work-info">';
     if (w.year) h += "<dt>" + esc(w.yearLabel || "放送開始年") + "</dt><dd>" + esc(w.year) + "年</dd>";
     if (w.age) h += "<dt>" + esc(w.ageLabel || "放送当時の年齢") + "</dt><dd>" + esc(w.age) + "</dd>";
-    if (w.role) h += "<dt>" + esc(w.roleLabel || "役名") + "</dt><dd>" + esc(w.role) + "</dd>";
+    if (w.role) {
+      var roleText = w.role;
+      if (roleText.indexOf("、") !== -1 && roleText.length > 14) {
+        var parts = roleText.split("、");
+        var lines = [], cur = "";
+        parts.forEach(function (p, i) {
+          var seg = p + (i < parts.length - 1 ? "、" : "");
+          if (cur && (cur + seg).length > 12) { lines.push(cur); cur = seg; }
+          else cur += seg;
+        });
+        if (cur) lines.push(cur);
+        roleText = lines.join("\n");
+      }
+      h += "<dt>" + esc((w.roleLabel || "役名").replace(/[（(]敬称略[）)]/g, "")) + '</dt><dd class="work-role">' + esc(roleText) + "</dd>";
+    }
+    var notes = [];
     (w.infoExtra || []).forEach(function (r) {
-      h += "<dt>" + esc(r.label) + "</dt><dd>" + esc(r.value) + "</dd>";
+      if (/注記/.test(r.label) || (!r.label && /^※/.test(r.value))) {
+        if (r.value && !/^※\d?$/.test(r.value)) notes.push(r.value);
+      } else {
+        h += "<dt>" + esc(r.label) + "</dt><dd>" + esc(r.value) + "</dd>";
+      }
     });
-    if (w.totalLabel) h += "<dt>登場</dt><dd>" + esc(w.totalLabel) + "</dd>";
     h += "</dl>";
+    if (notes.length) {
+      h += '<div class="work-notes">' + notes.map(esc).join("<br>") + "</div>";
+    }
     if (w.tags && w.tags.length) {
       h += '<div class="work-tags">' + w.tags.map(function (t) { return '<span class="work-tag">' + esc(t) + "</span>"; }).join("") + "</div>";
     }
     if (w.characterIntro) {
-      h += '<h4 class="work-section-title">キャラクター紹介</h4><div class="episode-body">' + esc(w.characterIntro) + "</div>";
+      var intro = w.characterIntro;
+      var archived = /アーカイブ/.test(intro);
+      var cited = /公式サイト[①②]?より引用/.test(intro);
+      intro = intro
+        .replace(/^キャラクター紹介\s*\/\s*/gm, "")
+        .replace(/\n?\(公式サイト[①②]?より引用\)\s*※\s*アーカイブです/g, "")
+        .replace(/\n?\(公式サイト[①②]?より引用\)/g, "")
+        .replace(/\n*※\s*この公式サイトはアーカイブです/g, "")
+        .replace(/\n+$/, "");
+      if (cited) intro += "\n(公式サイトより引用" + (archived ? "・アーカイブ" : "") + ")";
+      h += '<h4 class="work-section-title">キャラクター紹介</h4><div class="episode-body">' + esc(intro) + "</div>";
     }
     h += '<h4 class="work-section-title">各話詳細</h4>';
-    if (w.review) {
-      h += '<div class="nanase-card"><div class="nanase-name">七瀬</div>' + esc(w.review) + "</div>";
-    }
     if (w.otherText) {
       h += '<div class="episode-body">' + esc(w.otherText) + "</div>";
     }
@@ -72,11 +112,13 @@
     });
     h += '<h4 class="work-section-title">レビュー</h4>';
     h += '<div class="review-placeholder">レビューの投稿機能は準備中です。</div>';
+    h += '<button type="button" class="work-close-button" data-close="1">閉じる</button>';
     h += "</div>";
     return h;
   }
   function render() {
-    chips("performerChips", performers, state.performer, function (v) { state.performer = v; render(); });
+    chips("performerChips", performers, state.performer, function (v) { state.performer = v; render(); },
+      function (v) { return v === "すべて" ? v : v + "さん"; });
     chips("typeChips", types, state.type, function (v) { state.type = v; render(); });
     chips("tagChips", allTags(), state.tag, function (v) { state.tag = (state.tag === v ? null : v); render(); });
     var list = worksData.filter(matches);
@@ -87,14 +129,15 @@
       if (state.openId === w.id) {
         var d = document.createElement("div");
         d.innerHTML = detailHtml(w);
-        d.querySelector("[data-close]").addEventListener("click", function () { state.openId = null; render(); });
+        d.querySelectorAll("[data-close]").forEach(function (btn) {
+          btn.addEventListener("click", function () { state.openId = null; render(); });
+        });
         el.appendChild(d.firstChild);
       } else {
         var c = document.createElement("div");
         c.className = "work-card";
         c.innerHTML = "<h3>" + esc(w.title) + '</h3><div class="work-meta">'
           + esc(w.year ? w.year + "年" : "") + "／" + esc(w.type)
-          + (w.role ? "／" + esc(w.roleLabel || "役名") + "：" + esc(w.role) : "")
           + "</div>"
           + (w.tags && w.tags.length ? '<div class="work-tags">' + w.tags.map(function (t) { return '<span class="work-tag">' + esc(t) + "</span>"; }).join("") + "</div>" : "");
         c.addEventListener("click", function () { state.openId = w.id; render(); });
@@ -119,5 +162,14 @@
       sbody.innerHTML = "";
     }
   }
+  var searchToggle = document.querySelector("#data-search-toggle");
+  var searchPanel = document.querySelector("#data-search-panel");
+  var searchToggleIcon = document.querySelector("#data-search-toggle-icon");
+  searchToggle.addEventListener("click", function () {
+    var isOpen = searchPanel.hidden;
+    searchPanel.hidden = !isOpen;
+    searchToggle.setAttribute("aria-expanded", String(isOpen));
+    searchToggleIcon.textContent = isOpen ? "－" : "＋";
+  });
   render();
 })();
