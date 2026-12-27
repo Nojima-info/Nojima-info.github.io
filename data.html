@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="icon" type="image/jpeg" href="favicon.jpg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data｜Nojima-info</title>
+<!-- OGP -->
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nojima-info">
+<meta property="og:description" content="野島昭生さん・裕史さん・健児さん・透也さん・悠生さん・瑠玖さんに関する情報をまとめた非公式ファンサイトです。">
+<meta property="og:site_name" content="Nojima-info">
+  <!-- X -->
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nojima-info">
+<meta name="twitter:description" content="野島昭生さん・裕史さん・健児さん・透也さん・悠生さん・瑠玖さんに関する情報をまとめた非公式ファンサイトです。">
+<link rel="stylesheet" href="data.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Nojima-info</h1>
+  <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+</header>
+<nav class="menu">
+  <a href="index.html">Top</a>
+  <a href="calendar.html">Calendar</a>
+  <a href="music.html">Music</a>
+  <a href="profile.html">Profile</a>
+  <a href="data.html">Data</a>
+</nav>
+<main class="page-content calendar-page data-page">
+<section class="page-intro">
+<h1 class="calendar-page-title">Data</h1>
+<p class="calendar-page-description">野島家の皆さんの出演作データです。作品ごとに、登場話のメモとレビューをまとめています。</p>
+</section>
+
+<section class="data-filters">
+<div class="data-filter-group">
+<h3>出演者</h3>
+<div class="data-chips" id="performerChips"></div>
+</div>
+<div class="data-filter-group">
+<h3>種類</h3>
+<div class="data-chips" id="typeChips"></div>
+</div>
+<div class="data-filter-group">
+<h3>タグ</h3>
+<div class="data-chips" id="tagChips"></div>
+</div>
+</section>
+
+<p class="data-count" id="dataCount"></p>
+<section id="worksList"></section>
+
+<section class="data-summaries">
+<h2>まとめ</h2>
+<div class="data-summary-buttons" id="summaryButtons"></div>
+<div id="summaryBody"></div>
+</section>
+</main>
+<script src="menu.js"></script>
+<script src="works-data.js"></script>
+<script src="data.js"></script>
+</body>
+</html>

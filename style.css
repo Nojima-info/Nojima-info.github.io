@@ -75,6 +75,7 @@ header h1{margin:0;font-size:1.25rem;letter-spacing:.03em;color:#333}
 .menu.open a:nth-child(2){transition-delay:.14s}
 .menu.open a:nth-child(3){transition-delay:.20s}
 .menu.open a:nth-child(4){transition-delay:.26s}
+.menu.open a:nth-child(5){transition-delay:.32s}
 .page-content{width:100%;max-width:900px;margin:0 auto;padding:24px 16px}
 .page-content h2{margin:0 0 16px;font-size:1.35rem;line-height:1.5}
 .page-content p{margin:0 0 12px}

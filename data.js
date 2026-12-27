@@ -1,0 +1,123 @@
+(function () {
+  var performers = ["すべて", "昭生", "裕史", "健児", "透也", "悠生", "瑠玖"];
+  var types = ["すべて", "アニメ", "OVA", "アニメ映画", "吹き替え（ドラマ）", "吹き替え（映画）", "ラジオ"];
+  var state = { performer: "すべて", type: "すべて", tag: null, openId: null, summary: null };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function linkify(s) {
+    return esc(s).replace(/https?:\/\/[^\s）)]+/g, function (u) {
+      return '<a href="' + u + '" target="_blank" rel="noopener">' + u + "</a>";
+    });
+  }
+  function allTags() {
+    var set = {};
+    worksData.forEach(function (w) { (w.tags || []).forEach(function (t) { set[t] = true; }); });
+    return Object.keys(set);
+  }
+  function chips(elId, items, current, onClick) {
+    var el = document.getElementById(elId);
+    el.innerHTML = "";
+    items.forEach(function (v) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "data-chip" + (current === v ? " active" : "");
+      b.textContent = v;
+      b.addEventListener("click", function () { onClick(v); });
+      el.appendChild(b);
+    });
+  }
+  function matches(w) {
+    if (state.performer !== "すべて") {
+      var ps = [w.performer].concat(w.coPerformers || []);
+      if (ps.indexOf(state.performer) === -1) return false;
+    }
+    if (state.type !== "すべて" && w.type !== state.type) return false;
+    if (state.tag && (w.tags || []).indexOf(state.tag) === -1) return false;
+    return true;
+  }
+  function detailHtml(w) {
+    var h = '<div class="work-detail"><h3 data-close="1">' + esc(w.title) + "</h3>";
+    h += '<dl class="work-info">';
+    if (w.year) h += "<dt>" + esc(w.yearLabel || "放送開始年") + "</dt><dd>" + esc(w.year) + "年</dd>";
+    if (w.age) h += "<dt>" + esc(w.ageLabel || "放送当時の年齢") + "</dt><dd>" + esc(w.age) + "</dd>";
+    if (w.role) h += "<dt>" + esc(w.roleLabel || "役名") + "</dt><dd>" + esc(w.role) + "</dd>";
+    (w.infoExtra || []).forEach(function (r) {
+      h += "<dt>" + esc(r.label) + "</dt><dd>" + esc(r.value) + "</dd>";
+    });
+    if (w.totalLabel) h += "<dt>登場</dt><dd>" + esc(w.totalLabel) + "</dd>";
+    h += "</dl>";
+    if (w.tags && w.tags.length) {
+      h += '<div class="work-tags">' + w.tags.map(function (t) { return '<span class="work-tag">' + esc(t) + "</span>"; }).join("") + "</div>";
+    }
+    if (w.characterIntro) {
+      h += '<h4 class="work-section-title">キャラクター紹介</h4><div class="episode-body">' + esc(w.characterIntro) + "</div>";
+    }
+    h += '<h4 class="work-section-title">各話詳細</h4>';
+    if (w.review) {
+      h += '<div class="nanase-card"><div class="nanase-name">七瀬</div>' + esc(w.review) + "</div>";
+    }
+    if (w.otherText) {
+      h += '<div class="episode-body">' + esc(w.otherText) + "</div>";
+    }
+    (w.episodes || []).forEach(function (e) {
+      if (e.heading) {
+        h += '<details class="episode"><summary>' + esc(e.heading) + '</summary><div class="episode-body">' + esc(e.text) + "</div></details>";
+      } else {
+        h += '<div class="episode-body">' + esc(e.text) + "</div>";
+      }
+    });
+    h += '<h4 class="work-section-title">レビュー</h4>';
+    h += '<div class="review-placeholder">レビューの投稿機能は準備中です。</div>';
+    h += "</div>";
+    return h;
+  }
+  function render() {
+    chips("performerChips", performers, state.performer, function (v) { state.performer = v; render(); });
+    chips("typeChips", types, state.type, function (v) { state.type = v; render(); });
+    chips("tagChips", allTags(), state.tag, function (v) { state.tag = (state.tag === v ? null : v); render(); });
+    var list = worksData.filter(matches);
+    document.getElementById("dataCount").textContent = "全" + worksData.length + "作品中 " + list.length + "件を表示";
+    var el = document.getElementById("worksList");
+    el.innerHTML = "";
+    list.forEach(function (w) {
+      if (state.openId === w.id) {
+        var d = document.createElement("div");
+        d.innerHTML = detailHtml(w);
+        d.querySelector("[data-close]").addEventListener("click", function () { state.openId = null; render(); });
+        el.appendChild(d.firstChild);
+      } else {
+        var c = document.createElement("div");
+        c.className = "work-card";
+        c.innerHTML = "<h3>" + esc(w.title) + '</h3><div class="work-meta">'
+          + esc(w.year ? w.year + "年" : "") + "／" + esc(w.type)
+          + (w.role ? "／" + esc(w.roleLabel || "役名") + "：" + esc(w.role) : "")
+          + "</div>"
+          + (w.tags && w.tags.length ? '<div class="work-tags">' + w.tags.map(function (t) { return '<span class="work-tag">' + esc(t) + "</span>"; }).join("") + "</div>" : "");
+        c.addEventListener("click", function () { state.openId = w.id; render(); });
+        el.appendChild(c);
+      }
+    });
+    if (!list.length) el.innerHTML = "<p>該当する作品がありません。</p>";
+    var sb = document.getElementById("summaryButtons");
+    sb.innerHTML = "";
+    summariesData.forEach(function (s, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = state.summary === i ? "active" : "";
+      b.textContent = s.title;
+      b.addEventListener("click", function () { state.summary = (state.summary === i ? null : i); render(); });
+      sb.appendChild(b);
+    });
+    var sbody = document.getElementById("summaryBody");
+    if (state.summary != null) {
+      sbody.innerHTML = '<div class="summary-body">' + linkify(summariesData[state.summary].body) + "</div>";
+    } else {
+      sbody.innerHTML = "";
+    }
+  }
+  render();
+})();
