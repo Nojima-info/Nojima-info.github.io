@@ -84,6 +84,7 @@
   <div class="tabs" id="main-tabs">
     <button type="button" id="tab-events" class="active">予定の管理</button>
     <button type="button" id="tab-songs">曲の管理</button>
+    <button type="button" id="tab-data">Dataの管理</button>
   </div>
 
   <!-- ===== 予定 ===== -->
@@ -239,6 +240,107 @@
           <button type="button" id="song-cancel">キャンセル</button>
         </div>
         <p class="status" id="song-form-status"></p>
+        <p class="note">保存するとGitHubに記録され、数分で公開サイトに反映されます。</p>
+      </form>
+    </section>
+  </div>
+  <!-- ===== Data ===== -->
+  <div id="data-view" class="hidden">
+    <section class="panel">
+      <div class="row-flex">
+        <h2 style="flex:1;margin:0;">登録済みの作品</h2>
+        <button type="button" id="data-reload" class="small" style="flex:0 0 auto;">再読み込み</button>
+        <button type="button" id="work-new" class="primary small" style="flex:0 0 auto;">＋ 新しい作品</button>
+      </div>
+      <p class="status" id="data-status"></p>
+      <label for="wk-search">登録済みの作品を検索</label>
+      <input type="text" id="wk-search" placeholder="作品名・役名・タグで検索">
+      <div class="item-list" id="works-list"></div>
+    </section>
+
+    <section class="panel hidden" id="work-form-panel">
+      <h2 id="work-form-title">作品を編集</h2>
+      <form id="work-form" novalidate>
+        <label for="wk-title">作品名 <span class="optional">必須</span></label>
+        <input type="text" id="wk-title" maxlength="300">
+        <div class="grid-two">
+          <div>
+            <label for="wk-performer">出演者</label>
+            <select id="wk-performer">
+              <option>昭生</option><option selected>裕史</option><option>健児</option>
+              <option>透也</option><option>悠生</option><option>瑠玖</option>
+            </select>
+          </div>
+          <div>
+            <label for="wk-type">種類</label>
+            <select id="wk-type">
+              <option>アニメ</option><option>OVA</option><option>アニメ映画</option>
+              <option>吹き替え（ドラマ）</option><option>吹き替え（映画）</option><option>ラジオ</option>
+            </select>
+          </div>
+        </div>
+        <label>共演（ほかの野島家）</label>
+        <div class="member-grid" id="wk-co">
+          <label><input type="checkbox" value="昭生"> 昭生さん</label>
+          <label><input type="checkbox" value="裕史"> 裕史さん</label>
+          <label><input type="checkbox" value="健児"> 健児さん</label>
+          <label><input type="checkbox" value="透也"> 透也さん</label>
+          <label><input type="checkbox" value="悠生"> 悠生さん</label>
+          <label><input type="checkbox" value="瑠玖"> 瑠玖さん</label>
+        </div>
+        <div class="grid-two">
+          <div>
+            <label for="wk-year-label">年の見出し</label>
+            <input type="text" id="wk-year-label" maxlength="50" placeholder="放送開始年">
+          </div>
+          <div>
+            <label for="wk-year">年</label>
+            <input type="number" id="wk-year" min="1900" max="2100">
+          </div>
+        </div>
+        <div class="grid-two">
+          <div>
+            <label for="wk-age-label">年齢の見出し</label>
+            <input type="text" id="wk-age-label" maxlength="50" placeholder="放送当時の年齢">
+          </div>
+          <div>
+            <label for="wk-age">年齢</label>
+            <input type="text" id="wk-age" maxlength="50" placeholder="例：38歳">
+          </div>
+        </div>
+        <div class="grid-two">
+          <div>
+            <label for="wk-role-label">役名の見出し</label>
+            <input type="text" id="wk-role-label" maxlength="50" placeholder="役名">
+          </div>
+          <div>
+            <label for="wk-total">合計登場話数</label>
+            <input type="text" id="wk-total" maxlength="100" placeholder="例：合計登場話数・13話">
+          </div>
+        </div>
+        <label for="wk-role">役名</label>
+        <input type="text" id="wk-role" maxlength="500">
+        <label for="wk-tags">タグ <span class="optional">読点（、）区切り</span></label>
+        <input type="text" id="wk-tags" maxlength="500" placeholder="例：役名あり、高校生">
+        <label for="wk-info-extra">情報表の追加行 <span class="optional">1行に「見出し：値」。見出しなしの注記は「：※ 注記文」</span></label>
+        <textarea id="wk-info-extra" rows="3"></textarea>
+        <label for="wk-intro">キャラクター紹介</label>
+        <textarea id="wk-intro" rows="5"></textarea>
+        <label>各話詳細</label>
+        <div id="wk-episodes"></div>
+        <button type="button" id="wk-add-episode" class="small">＋ 話を追加</button>
+        <label for="wk-review">管理人のレビュー</label>
+        <textarea id="wk-review" rows="5"></textarea>
+        <label for="wk-other">その他の本文</label>
+        <textarea id="wk-other" rows="4"></textarea>
+        <label for="wk-wiki">wikiのURL <span class="optional">任意</span></label>
+        <input type="text" id="wk-wiki" maxlength="500">
+        <div class="form-actions">
+          <button type="submit" class="primary">保存してサイトに反映</button>
+          <button type="button" id="work-cancel">キャンセル</button>
+          <button type="button" id="work-delete" class="hidden">この作品を削除</button>
+        </div>
+        <p class="status" id="work-form-status"></p>
         <p class="note">保存するとGitHubに記録され、数分で公開サイトに反映されます。</p>
       </form>
     </section>
@@ -749,14 +851,176 @@
   $("#song-cancel").addEventListener("click", closeSongForm);
   $("#songs-reload").addEventListener("click", loadSongs);
 
+
+  /* ===== Data（作品）の状態と読み込み ===== */
+  const wkState = { sha: "", works: [], summaries: [], editing: null, query: "" };
+
+  async function loadWorks(){
+    const st = $("#data-status");
+    setStatus(st, "読み込み中…");
+    try {
+      const { sha, text } = await ghGet("works-data.js");
+      const data = parseJs(text, "return { worksData, summariesData };");
+      wkState.sha = sha;
+      wkState.works = data.worksData || [];
+      wkState.summaries = data.summariesData || [];
+      renderWorkList();
+      setStatus(st, `読み込みました（作品 ${wkState.works.length}件）`, "ok");
+    } catch (e) {
+      setStatus(st, e.message + " 合言葉が正しいか確認してください。", "err");
+    }
+  }
+  function serializeWorks(){
+    return "const worksData = " + JSON.stringify(wkState.works) + ";\n" +
+      "const summariesData = " + JSON.stringify(wkState.summaries) + ";\n";
+  }
+  async function saveWorksFile(message){
+    wkState.sha = await ghPut("works-data.js", serializeWorks(), wkState.sha, message);
+  }
+  function renderWorkList(){
+    const list = $("#works-list");
+    list.innerHTML = "";
+    wkState.works.forEach((w, index) => {
+      const hay = [w.title, w.role, (w.tags || []).join("、")].join(" ").toLowerCase();
+      if (wkState.query && !hay.includes(wkState.query)) return;
+      const row = document.createElement("div");
+      row.className = "item-row";
+      const info = document.createElement("div");
+      info.className = "info";
+      info.innerHTML = `<strong>${escapeHtml(w.title || "(タイトルなし)")}</strong><small><span class="badge">${escapeHtml(w.type || "")}</span>${escapeHtml(w.year ? w.year + "年" : "")}</small>`;
+      const editBtn = document.createElement("button");
+      editBtn.type = "button"; editBtn.className = "small"; editBtn.textContent = "編集";
+      editBtn.addEventListener("click", () => openWorkForm(index));
+      row.append(info, editBtn);
+      list.appendChild(row);
+    });
+    if (!list.children.length) list.innerHTML = "<p class=\"note\">該当する作品がありません。</p>";
+  }
+  function addEpisodeRow(heading = "", text = ""){
+    const wrap = document.createElement("div");
+    wrap.className = "episode-row";
+    const h = document.createElement("input");
+    h.type = "text"; h.placeholder = "見出し（例：第1話）"; h.value = heading; h.className = "ep-heading";
+    const t = document.createElement("textarea");
+    t.rows = 3; t.placeholder = "メモ本文"; t.value = text; t.className = "ep-text";
+    const del = document.createElement("button");
+    del.type = "button"; del.className = "small"; del.textContent = "この話を削除";
+    del.addEventListener("click", () => wrap.remove());
+    wrap.append(h, t, del);
+    $("#wk-episodes").appendChild(wrap);
+  }
+  function openWorkForm(index){
+    wkState.editing = (index === undefined ? null : index);
+    const w = wkState.editing === null ? {} : wkState.works[wkState.editing];
+    $("#work-form-title").textContent = wkState.editing === null ? "新しい作品" : "作品を編集";
+    $("#wk-title").value = w.title || "";
+    $("#wk-performer").value = w.performer || "裕史";
+    $("#wk-type").value = w.type || "アニメ";
+    $$("#wk-co input").forEach(c => { c.checked = (w.coPerformers || []).includes(c.value); });
+    $("#wk-year-label").value = w.yearLabel || "";
+    $("#wk-year").value = w.year || "";
+    $("#wk-age-label").value = w.ageLabel || "";
+    $("#wk-age").value = w.age || "";
+    $("#wk-role-label").value = w.roleLabel || "";
+    $("#wk-total").value = w.totalLabel || "";
+    $("#wk-role").value = w.role || "";
+    $("#wk-tags").value = (w.tags || []).join("、");
+    $("#wk-info-extra").value = (w.infoExtra || []).map(r => `${r.label || ""}：${r.value || ""}`).join("\n");
+    $("#wk-intro").value = w.characterIntro || "";
+    $("#wk-episodes").innerHTML = "";
+    (w.episodes || []).forEach(e => addEpisodeRow(e.heading || "", e.text || ""));
+    $("#wk-review").value = w.review || "";
+    $("#wk-other").value = w.otherText || "";
+    $("#wk-wiki").value = w.wikiUrl || "";
+    $("#work-delete").classList.toggle("hidden", wkState.editing === null);
+    setStatus($("#work-form-status"), "");
+    $("#work-form-panel").classList.remove("hidden");
+    $("#work-form-panel").scrollIntoView({ behavior: "smooth" });
+  }
+  function closeWorkForm(){
+    $("#work-form-panel").classList.add("hidden");
+    wkState.editing = null;
+  }
+  $("#wk-add-episode").addEventListener("click", () => addEpisodeRow());
+  $("#work-new").addEventListener("click", () => openWorkForm());
+  $("#work-cancel").addEventListener("click", closeWorkForm);
+  $("#data-reload").addEventListener("click", loadWorks);
+  $("#wk-search").addEventListener("input", (e) => { wkState.query = e.target.value.trim().toLowerCase(); renderWorkList(); });
+  $("#work-delete").addEventListener("click", async () => {
+    if (wkState.editing === null) return;
+    const w = wkState.works[wkState.editing];
+    if (!confirm(`「${w.title}」を削除しますか？`)) return;
+    const removed = wkState.works.splice(wkState.editing, 1)[0];
+    try {
+      await saveWorksFile(`Delete work: ${removed.title}`);
+      closeWorkForm();
+      renderWorkList();
+      setStatus($("#data-status"), `「${removed.title}」を削除しました。`, "ok");
+    } catch (e) {
+      wkState.works.splice(wkState.editing, 0, removed);
+      setStatus($("#work-form-status"), e.message, "err");
+    }
+  });
+  $("#work-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const title = $("#wk-title").value.trim();
+    if (!title){ setStatus($("#work-form-status"), "作品名を入力してください。", "err"); return; }
+    const prev = wkState.editing === null ? {} : wkState.works[wkState.editing];
+    const episodes = $$("#wk-episodes .episode-row").map(row => ({
+      heading: row.querySelector(".ep-heading").value.trim(),
+      text: row.querySelector(".ep-text").value
+    })).filter(ep => ep.heading || ep.text.trim());
+    const infoExtra = $("#wk-info-extra").value.split("\n").map(line => line.trim()).filter(Boolean).map(line => {
+      const i = line.indexOf("：");
+      return i === -1 ? { label: "", value: line } : { label: line.slice(0, i), value: line.slice(i + 1) };
+    });
+    const work = Object.assign({}, prev, {
+      id: prev.id || ("work-" + Date.now().toString(36)),
+      title,
+      performer: $("#wk-performer").value,
+      coPerformers: $$("#wk-co input:checked").map(c => c.value),
+      type: $("#wk-type").value,
+      yearLabel: $("#wk-year-label").value.trim() || "放送開始年",
+      year: $("#wk-year").value ? Number($("#wk-year").value) : null,
+      ageLabel: $("#wk-age-label").value.trim() || "放送当時の年齢",
+      age: $("#wk-age").value.trim(),
+      roleLabel: $("#wk-role-label").value.trim() || "役名",
+      role: $("#wk-role").value.trim(),
+      totalLabel: $("#wk-total").value.trim() || null,
+      tags: $("#wk-tags").value.split(/[、,]/).map(t => t.trim()).filter(Boolean),
+      infoExtra,
+      characterIntro: $("#wk-intro").value.trim() ? $("#wk-intro").value : null,
+      episodes,
+      review: $("#wk-review").value.trim() ? $("#wk-review").value : null,
+      otherText: $("#wk-other").value.trim() ? $("#wk-other").value : null,
+      wikiUrl: $("#wk-wiki").value.trim()
+    });
+    const backup = wkState.works.slice();
+    if (wkState.editing === null) wkState.works.push(work);
+    else wkState.works[wkState.editing] = work;
+    try {
+      await saveWorksFile(`Update work: ${title}`);
+      closeWorkForm();
+      renderWorkList();
+      setStatus($("#data-status"), `「${title}」を保存しました。`, "ok");
+    } catch (err) {
+      wkState.works = backup;
+      setStatus($("#work-form-status"), err.message, "err");
+    }
+  });
+
   $("#tab-events").addEventListener("click", () => switchTab("events"));
   $("#tab-songs").addEventListener("click", () => switchTab("songs"));
+  $("#tab-data").addEventListener("click", () => switchTab("data"));
   function switchTab(which){
     $("#tab-events").classList.toggle("active", which === "events");
     $("#tab-songs").classList.toggle("active", which === "songs");
+    $("#tab-data").classList.toggle("active", which === "data");
     $("#events-view").classList.toggle("hidden", which !== "events");
     $("#songs-view").classList.toggle("hidden", which !== "songs");
+    $("#data-view").classList.toggle("hidden", which !== "data");
     if (which === "songs" && getToken() && !sgState.sha) loadSongs();
+    if (which === "data" && getToken() && !wkState.sha) loadWorks();
   }
 
   $("#token-save").addEventListener("click", () => {
