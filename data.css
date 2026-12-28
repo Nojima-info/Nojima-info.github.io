@@ -4,7 +4,7 @@
 .data-chips{display:flex;flex-wrap:wrap;gap:6px}
 .data-chip{padding:4px 12px;border:1px solid var(--border-color);border-radius:999px;background:var(--surface-color);color:var(--text-color);font-size:.85rem;cursor:pointer}
 .data-chip.active{background:var(--main-color);border-color:var(--main-color);color:#333;font-weight:bold}
-.data-count{font-size:.85rem;opacity:.75}
+.data-count{margin-top:20px;font-size:.85rem;opacity:.75}
 .work-card{margin-bottom:10px;padding:14px 16px;border:1px solid var(--border-color);border-radius:10px;background:var(--surface-color);cursor:pointer}
 .work-card h3{margin:0;font-size:1.05rem}
 .work-meta{margin-top:4px;font-size:.85rem;opacity:.8}
