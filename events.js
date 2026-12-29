@@ -615,6 +615,19 @@ const events = [
   links: [
     { name: "X", url: "https://x.com/aoni_official?s=11" }
   ],
+  },
+  {
+  id: "event_20261229124144_iomd4",
+  title: "「ドリコの図書艦」発売日",
+  type: "その他",
+  members: ["野島健児さん", "河西健吾さん", "小野友樹さん", "西山宏太朗さん", "山下誠一郎さん", "斉藤壮馬さん"],
+  isRegular: false,
+  date: "2027-04-29",
+  prices: ["通常版・8580円", "限定版・12980円", "ダウンロード版・8580円"],
+  links: [
+    { name: "公式サイト", url: "https://rejetweb.jp/dorico/" },
+    { name: "X", url: "https://x.com/rejetgameinfo?s=11" }
+  ],
   }
 ];
 
